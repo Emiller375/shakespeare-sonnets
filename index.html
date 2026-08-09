@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shakespeare Sonnets on the Web</title>
+<style>
+  :root {
+    --ink: #1a1712;
+    --paper: #faf7f0;
+    --panel: #eef0e9;
+    --muted: #7a7264;
+    --accent: #a31621;
+    --rule: #ddd6c8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.65;
+  }
+  a { color: inherit; }
+
+  header {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 84px 24px 56px;
+    text-align: center;
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(34px, 5vw, 50px);
+    line-height: 1.12;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .dek {
+    font-size: 18px;
+    font-style: italic;
+    color: var(--muted);
+  }
+  .rule { width: 64px; border: none; border-top: 2px solid var(--accent); margin: 30px auto 0; }
+
+  /* featured */
+  .featured {
+    max-width: 680px;
+    margin: 0 auto 72px;
+    padding: 0 24px;
+  }
+  .featured a.card {
+    display: block;
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 40px 44px 36px;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .featured a.card:hover {
+    box-shadow: 0 14px 40px rgba(26, 23, 18, 0.10);
+    transform: translateY(-2px);
+  }
+  .now {
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .f-title {
+    font-size: clamp(24px, 3.2vw, 32px);
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .f-lines {
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .f-lines span { display: block; }
+  .f-tease {
+    font-size: 16.5px;
+    margin-bottom: 18px;
+  }
+  .f-go {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* index */
+  .index {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+  }
+  .ix-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+  }
+  .ix-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .ix-count { font-size: 13px; color: var(--muted); font-style: italic; }
+  .entry {
+    display: block;
+    text-decoration: none;
+    padding: 20px 4px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .entry:hover .e-title { color: var(--accent); }
+  .e-top { display: flex; align-items: baseline; gap: 14px; }
+  .e-num {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 700;
+    min-width: 2.2em;
+  }
+  .e-first {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+  .e-title {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 4px 0 0 calc(2.2em + 14px);
+    transition: color 0.2s ease;
+  }
+  .coming {
+    padding: 22px 4px 8px;
+    font-size: 14.5px;
+    font-style: italic;
+    color: var(--muted);
+    margin-left: calc(2.2em + 18px);
+  }
+
+  footer {
+    max-width: 680px;
+    margin: 48px auto 0;
+    padding: 26px 24px 72px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Close Readings · The Sonnets</div>
+  <h1>Shakespeare Sonnets on the Web</h1>
+  <p class="dek">The sonnets, read one at a time. Slowly.</p>
+  <hr class="rule">
+</header>
+
+<div class="featured">
+  <a class="card" href="sonnet-1-acts.html">
+    <div class="now">Now reading · Sonnet 1</div>
+    <div class="f-title">This Love Poem Is Actually a&nbsp;Lawsuit</div>
+    <div class="f-lines">
+      <span>From fairest creatures we desire increase,</span>
+      <span>That thereby beauty’s rose might never die…</span>
+    </div>
+    <div class="f-tease">The most famous love poems in English open with a legal demand: be fruitful, or answer for it.</div>
+    <div class="f-go">Read the essay →</div>
+  </a>
+</div>
+
+<div class="index">
+  <div class="ix-head">
+    <div class="ix-title">The Sequence</div>
+    <div class="ix-count">1 of 154</div>
+  </div>
+
+  <a class="entry" href="sonnet-1-acts.html">
+    <div class="e-top">
+      <span class="e-num">1</span>
+      <span class="e-first">From fairest creatures we desire increase</span>
+    </div>
+    <div class="e-title">This Love Poem Is Actually a Lawsuit</div>
+  </a>
+
+  <div class="coming">Sonnet 2 is next. 153 to go.</div>
+</div>
+
+<footer>
+  Essays by Eric Miller · Texts modernized from the 1609 Quarto · <a href="glossary.html">A Close Reader’s Glossary</a>
+</footer>
+
+</body>
+</html>

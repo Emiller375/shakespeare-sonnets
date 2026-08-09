@@ -1,0 +1,7 @@
+# Windows / editor clutter that should never reach the live site
+Thumbs.db
+desktop.ini
+ehthumbs.db
+.DS_Store
+*.tmp
+*~

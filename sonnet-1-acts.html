@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>This Love Poem Is Actually a Lawsuit · Sonnet 1</title>
+<style>
+  :root {
+    --ink: #1a1712;
+    --paper: #faf7f0;
+    --panel: #eef0e9;
+    --pmuted: #a3a49b;
+    --muted: #7a7264;
+    --accent: #a31621;
+    --rule: #ddd6c8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.65;
+  }
+
+  header {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 72px 24px 48px;
+    text-align: center;
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(34px, 5.5vw, 54px);
+    line-height: 1.12;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .dek {
+    font-size: 19px;
+    font-style: italic;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 24px;
+  }
+  .byline {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .rule { width: 64px; border: none; border-top: 2px solid var(--accent); margin: 28px auto 0; }
+
+  /* ---------- pinned poem panel ---------- */
+  .poem-wrap { position: sticky; top: 0; z-index: 20; }
+  .poem {
+    background: var(--panel);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 10px 30px rgba(26, 23, 18, 0.06);
+    padding: 2.2vh 24px 2.4vh;
+  }
+  .poem-inner { width: fit-content; margin: 0 auto; }
+  .poem-head { margin-bottom: 1.2vh; }
+  .poem-title { display: inline; font-size: 13.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .poem-attr { display: inline; margin-left: 10px; font-size: 12.5px; font-style: italic; color: var(--muted); }
+  .pl {
+    display: block;
+    font-size: clamp(12.5px, 2.05vh, 17px);
+    line-height: 1.62;
+    color: var(--pmuted);
+    white-space: nowrap;
+    transition: color 0.45s ease;
+  }
+  .pl .n { display: none; }
+  .pl.indent { padding-left: 1.5em; }
+  .w { font-style: normal; transition: color 0.45s ease; }
+
+  .poem.st-rest .pl { color: var(--pmuted); }
+  .poem.st-all .pl { color: var(--ink); }
+  .poem.st-focus .pl.on { color: var(--ink); font-weight: 700; }
+  .poem.st-focus .pl.on .w.hot { color: var(--accent); }
+
+  /* ---------- one paragraph at a time ---------- */
+  .steps { max-width: 620px; margin: 0 auto; padding: 4vh 24px 40vh; }
+  .step {
+    min-height: 58vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.18;
+    transition: opacity 0.45s ease;
+  }
+  .step.active { opacity: 1; }
+  .step p { font-size: 18.5px; line-height: 1.72; }
+  .q { font-style: italic; }
+  .lede::first-letter {
+    font-size: 3.2em;
+    float: left;
+    line-height: 0.85;
+    padding-right: 10px;
+    padding-top: 4px;
+    color: var(--accent);
+  }
+  .reread { text-align: center; font-style: italic; color: var(--muted); }
+
+  .dgbox {
+    border-left: 3px solid var(--accent);
+    background: rgba(163, 22, 33, 0.035);
+    padding: 24px 26px;
+  }
+  .dgbox .dk {
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .dgbox p { font-size: 16.5px; }
+
+  footer {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .pl { white-space: normal; font-size: 12.5px; line-height: 1.5; }
+    .poem { max-height: 52vh; overflow-y: auto; }
+    .step { min-height: 52vh; }
+    .step p { font-size: 17px; }
+  }
+
+  .intro, .free {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 24px 24px 40px;
+  }
+  .intro p, .free p {
+    font-size: 18.5px;
+    line-height: 1.72;
+    margin-bottom: 26px;
+  }
+  .free { padding: 72px 24px; }
+  .free .dgbox { padding: 28px 30px 6px; }
+  .free .dgbox p { margin-bottom: 22px; }
+  .freelede { font-style: italic; color: var(--muted); text-align: center; }
+  .free.end { padding-top: 26vh; padding-bottom: 48px; }
+  .act { position: relative; }
+  .steps { padding: 4vh 24px 18vh; }
+
+  .step.exit { min-height: 34vh; }
+  .end-poem { width: fit-content; margin: 0 auto; padding: 8px 24px 110px; text-align: left; }
+  .ep-head { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
+  .ep-attr { font-size: 13px; font-style: italic; color: var(--muted); text-align: center; margin: 2px 0 26px; }
+  .end-poem .l { display: block; font-size: 18px; line-height: 1.95; color: var(--ink); }
+  .end-poem .l.ind { padding-left: 1.5em; }
+  @media (max-width: 700px) { .end-poem .l { font-size: 15.5px; white-space: normal; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Shakespeare Sonnets on the Web · Close Read</div>
+  <h1>This Love Poem Is Actually a&nbsp;Lawsuit</h1>
+  <p class="dek">The most famous love poems in English open with a legal demand: be fruitful, or answer for it. A close reading of Sonnet 1.</p>
+  <div class="byline">By Eric Miller</div>
+  <hr class="rule">
+</header>
+
+<div class="intro">
+    <p class="lede">The most famous sequence of love poems in the English language does not begin with love. No beloved is described. Nobody sighs at a window. The first of Shakespeare’s 154 sonnets is a demand, addressed to a beautiful young man, that he stop admiring himself and produce a child.</p>
+    <p class="">That is a strange opening for the most celebrated love poetry ever written, and the strangeness is the right door in. Stranger still is the language the demand keeps reaching for: contracts, estates, heirs, waste, dues. This is a love poem drafted like a legal proceeding, and by the last line the young man stands accused of theft.</p>
+    <p>Here is the poem. It will stay above you as you read, and light up as the essay moves through it. Take it slowly.</p>
+</div>
+
+
+<div class="act" id="act-1">
+  <div class="poem-wrap">
+    <div class="poem st-rest" data-panel="p1">
+      <div class="poem-inner">
+      <div class="poem-head">
+        <span class="poem-title">Sonnet 1</span>
+        <span class="poem-attr">by William Shakespeare · 1609 Quarto, modernized</span>
+      </div>
+      <span class="pl" data-l="1"><span class="n">1</span>From fairest creatures <em class="w" data-w="we">we</em> desire <em class="w" data-w="increase">increase</em>,</span>
+      <span class="pl" data-l="2"><span class="n">2</span>That thereby beauty’s rose might never <em class="w" data-w="die">die</em>,</span>
+      <span class="pl" data-l="3"><span class="n">3</span>But as the riper should by time <em class="w" data-w="decease">decease</em>,</span>
+      <span class="pl" data-l="4"><span class="n">4</span>His tender <em class="w" data-w="heir">heir</em> might bear his <em class="w" data-w="memory">memory</em>:</span>
+      <span class="pl" data-l="5"><span class="n">5</span><em class="w" data-w="thou">But thou</em>, <em class="w" data-w="contracted">contracted</em> to thine own bright eyes,</span>
+      <span class="pl" data-l="6"><span class="n">6</span>Feed’st thy light’s <em class="w" data-w="flame">flame</em> with self-substantial <em class="w" data-w="fuel">fuel</em>,</span>
+      <span class="pl" data-l="7"><span class="n">7</span>Making a <em class="w" data-w="famine">famine</em> where <em class="w" data-w="abundance">abundance</em> lies,</span>
+      <span class="pl" data-l="8"><span class="n">8</span>Thy self thy <em class="w" data-w="foe">foe</em>, to thy <em class="w" data-w="sweet">sweet</em> self too <em class="w" data-w="cruel">cruel</em>:</span>
+      <span class="pl" data-l="9"><span class="n">9</span>Thou that art <em class="w" data-w="now">now</em> the world’s fresh <em class="w" data-w="ornament">ornament</em>,</span>
+      <span class="pl" data-l="10"><span class="n">10</span>And only <em class="w" data-w="herald">herald</em> to the <em class="w" data-w="gaudy">gaudy</em> spring,</span>
+      <span class="pl" data-l="11"><span class="n">11</span>Within thine own <em class="w" data-w="bud">bud</em> <em class="w" data-w="buriest">buriest</em> thy content,</span>
+      <span class="pl" data-l="12"><span class="n">12</span>And, <em class="w" data-w="churl">tender churl</em>, mak’st <em class="w" data-w="waste">waste</em> in <em class="w" data-w="niggarding">niggarding</em>:</span>
+      <span class="pl indent" data-l="13"><span class="n">13</span><em class="w" data-w="pity">Pity</em> the world, or else this <em class="w" data-w="glutton">glutton</em> be,</span>
+      <span class="pl indent" data-l="14"><span class="n">14</span>To <em class="w" data-w="eat">eat</em> the world’s <em class="w" data-w="due">due</em>, by the <em class="w" data-w="grave">grave</em> and <em class="w" data-w="thee">thee</em>.</span>
+      </div>
+    </div>
+  </div>
+  <div class="steps">
+    <section class="step" data-effect="ink" data-lines="1" data-words="we,increase">
+      <p class="">Start with the first word of consequence: <span class="q">we</span>. Not “I wish you would.” Not “you should.” <span class="q">From fairest creatures we desire increase</span> states a law, the way you would state that water runs downhill. Everyone already agrees; the poem simply files the consensus. The young man is not being argued with. He is being informed that he stands outside something universal, and that he was never consulted.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="1,3" data-words="increase,decease">
+      <p class="">The key word is <span class="q">increase</span>, and it is agricultural before it is erotic: offspring, but also yield, harvest, what the earth gives back. Now listen to its rhyme, two lines below: <span class="q">decease</span>. The words share a Latin root, <span class="q">cedere</span>, to go. Increase, going into; decease, going away. Growth and death are the same verb pointed in opposite directions, and the whole argument hangs on that hinge. The rhyme is not decoration. The rhyme is the case.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="3,4" data-words="decease,heir">
+      <p class="">Watch the vocabulary arriving. <span class="q">Decease</span> is the word from wills and parish registers, not the word anyone reaches for in grief. Then <span class="q">heir</span>. Four lines in, the quatrain has quietly become an estate document. Beauty is property. Death is a conveyance. Someone must inherit.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="2,4" data-words="die,memory">
+      <p class="">And watch what the argument promises against what it delivers. Line 2 offers that beauty’s rose might never <span class="q">die</span>. Twelve syllables later the offer has shrunk to bearing a <span class="q">memory</span>. A memorial is not immortality; someone remembers you, and you are still gone. The poem knows the difference. Hold onto that gap. The entire sequence will eventually turn on it.</p>
+    </section>
+    <section class="step" data-effect="lift" data-lines="5" data-words="thou">
+      <p class="short">Then the pivot. <span class="q">But thou.</span> Four lines of natural law, and now one person set against all of it. The first direct address in the poem lands like a name read aloud in court.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="5" data-words="contracted">
+      <p class=""><span class="q">Contracted</span> is the richest word in the sonnet. It means betrothed: a contract was a formal engagement, legally binding in this period. So the young man is engaged, to himself. It also means shrunk, drawn in, the exact opposite of <span class="q">increase</span>. And it means bound by agreement, which is worse than simple refusal. He has not declined to marry. He is contractually committed elsewhere. One word turns his self-regard into a marriage that forecloses marriage.</p>
+    </section>
+    <section class="step" data-effect="burn" data-lines="6">
+      <p class="">Line 6 is where the poem stops being merely clever, and you can prove it with your mouth. Say it aloud: <span class="q">Feed’st thy light’s flame with self-substantial fuel.</span> Six stresses where the meter promised five, and a string of consonants that force the tongue to replant itself on nearly every syllable. There is no vowel to coast on until <span class="q">substantial</span> finally opens out. The line about self-consumption consumes the voice that speaks it.</p>
+    </section>
+    <section class="step" data-effect="burn" data-lines="6" data-words="flame,fuel">
+      <p class="">The image underneath is a candle, and every reader in 1609 knew what a candle does. It shines only by spending itself, and the brighter it burns the faster it goes. A fire fed from outside can burn forever. A fire fed on itself is on a timer.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="7" data-words="famine,abundance">
+      <p class="">Then the very next line unclenches and runs, and names what the choking produces: <span class="q">Making a famine where abundance lies.</span> Not scarcity caused by lack. Scarcity sitting on top of a full granary. And in the 1590s, a decade of ruined harvests and real dearth in England, famine was no ornament of speech.</p>
+    </section>
+    <section class="step" data-effect="lift" data-lines="8" data-words="foe">
+      <p class="">Then the metaphors fall away altogether. <span class="q">Thy self thy foe.</span> There is no verb; the poem drops “thou art” and slams the two nouns together. After roses, candles, estates and harvests, the charge is stated bare. And recall who was named as the killer back in line 3: time. If time is the enemy of everything this sequence values, and the young man is his own foe, then he has crossed sides. He is doing Time’s work for free.</p>
+    </section>
+    <section class="step" data-effect="all">
+      <p class="reread">Now go back to the top of the poem and read it again, with the law in mind. Then look at what the third quatrain does.</p>
+    </section>
+    <section class="step" data-effect="focus" data-lines="9,10">
+      <p class="">It hands back the compliments. <span class="q">Thou that art now the world’s fresh ornament, / And only herald to the gaudy spring.</span> Two full lines of praise. Notice, though: no verb. The sentence hangs open, a compliment with its other shoe still in the air.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="9" data-words="now">
+      <p class="short">The smallest word carries the threat: <span class="q">now</span>. Not always. Not forever. His standing is a lease, and the poem has just reminded him of the term.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="9,10" data-words="ornament,herald,gaudy">
+      <p class="">Every compliment here has a demotion folded inside it. An <span class="q">ornament</span> is decoration: added to a thing, not part of it. A <span class="q">herald</span> precedes; his office ends the moment the real thing arrives. And heralds, in the strict sense, were officers of arms whose daily business included genealogy, tracing descent, recording who came from whom. Calling this man a herald is a precise cruelty: he is a genealogist’s emblem who refuses to found a line. As for <span class="q">gaudy</span>, in 1609 it still meant festive, radiant, joyous. But the modern sneer was already forming; Polonius says “rich, not gaudy” within a few years of this. Dazzling display, with a question mark hung under it.</p>
+    </section>
+    <section class="step" data-effect="lift" data-lines="11" data-words="bud,buriest">
+      <p class="">Then the verb finally arrives, and it is a funeral. <span class="q">Within thine own bud buriest thy content.</span> Nothing prepared for that. Two lines of praise, then a burial: the bud, potential in its purest folded form, converted into a tomb. A bud that never opens is not preserved. It rots sealed.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="12" data-words="churl,waste,niggarding">
+      <p class=""><span class="q">And, tender churl, mak’st waste in niggarding.</span> An oxymoron welded shut. A <span class="q">churl</span> was a peasant, a boor, and by extension a miser, aimed here at a man who is presumably noble. Eleven lines establish his supremacy; the twelfth names him low, and not because his blood changed. Because his conduct did. Then the paradox that the whole poem has been building: waste by hoarding. A spendthrift wastes. A miser saves. Here they are the same act, because the thing being hoarded is perishable. Save a rose and you do not keep it. You lose it.</p>
+    </section>
+  </div>
+</div>
+
+<div class="free">
+  <p class="freelede">The poem can wait here for a moment, because <span class="q">waste</span> deserves the full story.</p>
+    <div class="dgbox">
+      <div class="dk">A short course in ruining an estate</div>
+      <p><span class="q">Waste</span>, in this poem’s world, is not a loose word. It is a term of art. English law routinely split the ownership of land across time: one person holds the estate now, another is entitled to it later. The classic case is the life estate. A man holds the land for his lifetime, farms it, takes the income, and passes it at death to his son. He possesses it without owning it outright.</p>
+      <p>The doctrine of waste governed the man in the middle. Waste was any act that permanently damaged what the future holder would receive, and the law counted two kinds. Voluntary waste is active destruction: felling the timber and selling it. Permissive waste is destruction by neglect: letting the roof fall in, leaving the fields unsown. Doing nothing was actionable.</p>
+      <p>The person the doctrine protected was called the remainderman, the one who takes what remains. The remarkable feature of his position is that his rights exist now, while he waits. He cannot set foot on the land, but he can sue the man living on it, today, for spoiling what he will someday receive.</p>
+      <p>Now lay the poem over the law. The young man’s beauty is an estate held for a term, not owned in fee simple. The <span class="q">heir</span> of line 4 is the future interest; behind the heir stands the world. His refusal to breed is permissive waste, injury by omission, which is exactly why the poem can treat inaction as a crime. And the audacity of it: Shakespeare grants a child who does not exist a creditor’s standing against the man who declines to conceive him.</p>
+    </div>
+</div>
+
+<div class="act" id="act-2">
+  <div class="poem-wrap">
+    <div class="poem st-rest" data-panel="p2">
+      <div class="poem-inner">
+      <div class="poem-head">
+        <span class="poem-title">Sonnet 1</span>
+        <span class="poem-attr">by William Shakespeare · 1609 Quarto, modernized</span>
+      </div>
+      <span class="pl" data-l="1"><span class="n">1</span>From fairest creatures <em class="w" data-w="we">we</em> desire <em class="w" data-w="increase">increase</em>,</span>
+      <span class="pl" data-l="2"><span class="n">2</span>That thereby beauty’s rose might never <em class="w" data-w="die">die</em>,</span>
+      <span class="pl" data-l="3"><span class="n">3</span>But as the riper should by time <em class="w" data-w="decease">decease</em>,</span>
+      <span class="pl" data-l="4"><span class="n">4</span>His tender <em class="w" data-w="heir">heir</em> might bear his <em class="w" data-w="memory">memory</em>:</span>
+      <span class="pl" data-l="5"><span class="n">5</span><em class="w" data-w="thou">But thou</em>, <em class="w" data-w="contracted">contracted</em> to thine own bright eyes,</span>
+      <span class="pl" data-l="6"><span class="n">6</span>Feed’st thy light’s <em class="w" data-w="flame">flame</em> with self-substantial <em class="w" data-w="fuel">fuel</em>,</span>
+      <span class="pl" data-l="7"><span class="n">7</span>Making a <em class="w" data-w="famine">famine</em> where <em class="w" data-w="abundance">abundance</em> lies,</span>
+      <span class="pl" data-l="8"><span class="n">8</span>Thy self thy <em class="w" data-w="foe">foe</em>, to thy <em class="w" data-w="sweet">sweet</em> self too <em class="w" data-w="cruel">cruel</em>:</span>
+      <span class="pl" data-l="9"><span class="n">9</span>Thou that art <em class="w" data-w="now">now</em> the world’s fresh <em class="w" data-w="ornament">ornament</em>,</span>
+      <span class="pl" data-l="10"><span class="n">10</span>And only <em class="w" data-w="herald">herald</em> to the <em class="w" data-w="gaudy">gaudy</em> spring,</span>
+      <span class="pl" data-l="11"><span class="n">11</span>Within thine own <em class="w" data-w="bud">bud</em> <em class="w" data-w="buriest">buriest</em> thy content,</span>
+      <span class="pl" data-l="12"><span class="n">12</span>And, <em class="w" data-w="churl">tender churl</em>, mak’st <em class="w" data-w="waste">waste</em> in <em class="w" data-w="niggarding">niggarding</em>:</span>
+      <span class="pl indent" data-l="13"><span class="n">13</span><em class="w" data-w="pity">Pity</em> the world, or else this <em class="w" data-w="glutton">glutton</em> be,</span>
+      <span class="pl indent" data-l="14"><span class="n">14</span>To <em class="w" data-w="eat">eat</em> the world’s <em class="w" data-w="due">due</em>, by the <em class="w" data-w="grave">grave</em> and <em class="w" data-w="thee">thee</em>.</span>
+      </div>
+    </div>
+  </div>
+  <div class="steps">
+    <section class="step" data-effect="lift" data-lines="13" data-words="pity">
+      <p class="">The couplet is the verdict. <span class="q">Pity the world</span>: the first imperative in the poem, after twelve lines of diagnosis. And the word is chosen with care. Not love the world. Not serve it. Pity is what the strong extend to the weak, so the command flatters him in the act of ordering him. In the old convention, the lover begs the cruel beloved for pity. Here the petitioner is the world itself, and what it wants is not affection. It wants offspring.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="13,14" data-words="glutton,eat">
+      <p class="">The sin is chosen just as carefully. The obvious charge against a beautiful man in love with his own reflection is pride. Shakespeare declines it. <span class="q">Glutton</span> is baser, more physical, less glamorous, and above all it is a sin of taking: the glutton devours what others needed. Vanity harms the self. Gluttony robs the table.</p>
+    </section>
+    <section class="step" data-effect="focus" data-lines="14" data-words="grave,thee">
+      <p class="">Then the final line, and the quietest violence in the poem. <span class="q">To eat the world’s due, by the grave and thee.</span> A man and a hole in the ground, set side by side and joined by a bare “and,” as if they were equals, partners consuming the same debt. And the poem’s last word completes a demotion that has been running for fourteen lines. He began as <span class="q">thou</span>, the subject, the one who acts. He ends as <span class="q">thee</span>: an object, an item in a list, catalogued next to death.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="8,12" data-words="sweet,churl">
+      <p class="">So why is this beautiful, and not merely brilliant? Partly because the poem never withdraws its tenderness while it prosecutes. <span class="q">Sweet self</span> sits in the middle of the indictment. <span class="q">Tender</span> survives inside <span class="q">churl</span>. The severity is a form of attention: nobody drafts fourteen lines of this density against a person whose fate bores them. The scolding is how the love gets in.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="2,4" data-words="die,memory">
+      <p class="">And partly because the poem is honest about its own weak point. It promised <span class="q">never die</span> and delivered <span class="q">memory</span>, and it knows those are not the same thing. The sequence will press the procreation case through sixteen more poems, then quietly drop it and change weapons: by Sonnet 18 the promise of immortality is transferred from the child to the verse itself. <span class="q">So long lives this, and this gives life to thee.</span> The war with time goes on. Only the armament changes.</p>
+    </section>
+
+    <section class="step exit" data-effect="focus" data-lines="13,14" data-words="grave,thee">
+      <div></div>
+    </section>
+  </div>
+</div>
+
+<div class="free end">
+    <p class="">And there the joke of history lands. If the young man existed, no heir of his is known to us; the bud, as far as anyone can tell, stayed shut. What increased was the poem. Printed, pirated, edited, memorized, translated, four centuries of copies begetting copies. The estate was preserved after all, just not by its tenant. Read the last line once more, then look around. The world’s due got paid. The remainderman turned out to be us.</p>
+</div>
+
+<div class="end-poem">
+  <div class="ep-head">Sonnet 1</div>
+  <div class="ep-attr">William Shakespeare, 1609</div>
+  <div class="ep-body">
+    <span class="l">From fairest creatures we desire increase,</span>
+    <span class="l">That thereby beauty’s rose might never die,</span>
+    <span class="l">But as the riper should by time decease,</span>
+    <span class="l">His tender heir might bear his memory:</span>
+    <span class="l">But thou, contracted to thine own bright eyes,</span>
+    <span class="l">Feed’st thy light’s flame with self-substantial fuel,</span>
+    <span class="l">Making a famine where abundance lies,</span>
+    <span class="l">Thy self thy foe, to thy sweet self too cruel:</span>
+    <span class="l">Thou that art now the world’s fresh ornament,</span>
+    <span class="l">And only herald to the gaudy spring,</span>
+    <span class="l">Within thine own bud buriest thy content,</span>
+    <span class="l">And, tender churl, mak’st waste in niggarding:</span>
+    <span class="l ind">Pity the world, or else this glutton be,</span>
+    <span class="l ind">To eat the world’s due, by the grave and thee.</span>
+  </div>
+</div>
+
+
+<footer>
+  Page model (poem in acts) · Shakespeare Sonnets on the Web. Text modernized from the 1609 Quarto. Essay drawn from the full line-by-line close reading of Sonnet 1.
+</footer>
+
+<script>
+(function () {
+  var acts = Array.prototype.slice.call(document.querySelectorAll('.act'));
+  var panels = acts.map(function (a) { return a.querySelector('.poem'); });
+  var allLines = panels.map(function (p) { return Array.prototype.slice.call(p.querySelectorAll('.pl')); });
+  var allWords = panels.map(function (p) { return Array.prototype.slice.call(p.querySelectorAll('.w')); });
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.step[data-effect]'));
+  var blockAct = blocks.map(function (b) {
+    var a = b.closest('.act');
+    return acts.indexOf(a);
+  });
+  var current = null;
+
+  function apply(block, actIdx) {
+    if (block === current) return;
+    if (current) current.classList.remove('active');
+    current = block;
+    block.classList.add('active');
+    if (actIdx < 0) return;
+
+    var poem = panels[actIdx];
+    var lines = allLines[actIdx];
+    var words = allWords[actIdx];
+
+    var effect = block.getAttribute('data-effect') || 'rest';
+    if (effect !== 'rest' && effect !== 'all') effect = 'focus';
+    var targetLines = (block.getAttribute('data-lines') || '')
+      .split(',').filter(Boolean).map(function (s) { return s.trim(); });
+    var targetWords = (block.getAttribute('data-words') || '')
+      .split(',').filter(Boolean).map(function (s) { return s.trim(); });
+    if (effect === 'focus' && !targetLines.length) effect = 'rest';
+
+    poem.className = 'poem st-' + effect;
+    lines.forEach(function (l) {
+      l.classList.toggle('on', targetLines.indexOf(l.getAttribute('data-l')) !== -1);
+    });
+    words.forEach(function (w) {
+      w.classList.toggle('hot', targetWords.indexOf(w.getAttribute('data-w')) !== -1);
+    });
+
+    if (window.matchMedia('(max-width: 700px)').matches && targetLines.length) {
+      var first = lines.filter(function (l) { return l.classList.contains('on'); })[0];
+      if (first && first.scrollIntoView) {
+        first.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+  }
+
+  function update() {
+    var mark = window.innerHeight * 0.62;
+    var best = null, bestDist = Infinity, bestIdx = -1;
+    blocks.forEach(function (b, i) {
+      var r = b.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+      var center = (r.top + r.bottom) / 2;
+      var dist = Math.abs(center - mark);
+      if (r.top <= mark && r.bottom >= mark) dist = 0;
+      if (dist < bestDist) { bestDist = dist; best = b; bestIdx = blockAct[i]; }
+    });
+    if (best) apply(best, bestIdx);
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(function () { update(); ticking = false; });
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+</script>
+
+</body>
+</html>

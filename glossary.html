@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Close Reader's Glossary</title>
+<style>
+  :root{
+    --paper:#FBFBF8;
+    --ink:#22242E;
+    --rubric:#8E2A35;
+    --link:#35566B;
+    --rule:#D8D6CE;
+    --soft:#6A6B66;
+    --mono-bg:#F1F0EA;
+    --hilite:#F6EFE3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size:17px; line-height:1.65;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 28px 90px}
+  header{padding:64px 0 8px; text-align:center}
+  h1{
+    font-family:'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    font-size:2.6rem; font-weight:normal; letter-spacing:.01em; margin:0 0 6px;
+  }
+  .subtitle{color:var(--soft); font-style:italic; margin:0}
+  .scanline{
+    font-family:Consolas, Menlo, monospace; color:var(--rubric);
+    letter-spacing:.35em; font-size:.95rem; margin:22px 0 6px; user-select:none;
+  }
+  main h2{
+    font-family:'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    font-weight:normal; font-size:1.55rem; color:var(--rubric);
+    margin:60px 0 6px; padding-top:10px;
+  }
+  main h2 .ordinal{color:var(--soft); font-size:.85rem; letter-spacing:.2em; display:block; text-transform:uppercase; font-family:Georgia,serif}
+  .rule{border:none; border-top:1px solid var(--rule); margin:8px 0 26px}
+  /* ---------- index ---------- */
+  #index{margin-top:34px}
+  .filterbox{display:flex; justify-content:center; margin:18px 0 30px}
+  .filterbox input{
+    font-family:Georgia,serif; font-size:1rem; font-style:italic;
+    padding:9px 16px; width:min(420px,90%);
+    border:1px solid var(--rule); border-radius:2px; background:#fff; color:var(--ink);
+  }
+  .filterbox input:focus{outline:2px solid var(--link); outline-offset:1px}
+  .idx-group{margin-bottom:26px}
+  .idx-group h3{
+    font-size:.82rem; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--soft); font-weight:normal; margin:0 0 8px; border-bottom:1px solid var(--rule); padding-bottom:5px;
+  }
+  .idx-links{columns:3; column-gap:34px; margin:0; padding:0; list-style:none}
+  @media (max-width:640px){ .idx-links{columns:2} }
+  .idx-links li{break-inside:avoid; padding:1.5px 0}
+  .idx-links a{color:var(--link); text-decoration:none; border-bottom:1px dotted var(--rule)}
+  .idx-links a:hover{color:var(--rubric); border-bottom-color:var(--rubric)}
+  .idx-links li.hide{display:none}
+  #nomatch{display:none; color:var(--soft); font-style:italic; text-align:center}
+  /* ---------- entries ---------- */
+  .entry{padding:26px 0 10px; border-top:1px solid var(--rule)}
+  .entry:target{background:var(--hilite); outline:8px solid var(--hilite)}
+  .entry h3{
+    font-family:'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    font-weight:normal; font-size:1.35rem; color:var(--rubric); margin:0 0 4px;
+  }
+  .etym{font-size:.9rem; color:var(--soft); font-style:italic; font-family:Georgia,serif}
+  .entry p{margin:10px 0}
+  .verse{
+    margin:14px 0 14px 8px; padding:10px 18px; border-left:3px solid var(--rubric);
+    font-style:italic; background:transparent;
+  }
+  .verse .l{display:block}
+  .verse .ind{display:block; padding-left:2em}
+  .verse cite{display:block; font-style:normal; font-size:.88rem; color:var(--soft); margin-top:6px}
+  .scan{
+    font-family:Consolas, Menlo, monospace; font-style:normal; font-size:.92rem;
+    background:var(--mono-bg); padding:8px 14px; display:inline-block; margin:8px 0 8px 8px; border-radius:2px;
+  }
+  .s1note{font-size:.95rem; color:var(--ink)}
+  .s1note strong{color:var(--rubric); font-weight:normal; font-variant:small-caps; letter-spacing:.04em}
+  .up{font-size:.8rem; text-decoration:none; color:var(--soft); display:inline-block; margin:2px 0 6px}
+  .up:hover{color:var(--rubric)}
+  b, strong{font-weight:bold}
+  em{font-style:italic}
+  a{color:var(--link)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="scanline">&#728;&nbsp;&#180;&nbsp;|&nbsp;&#728;&nbsp;&#180;&nbsp;|&nbsp;&#728;&nbsp;&#180;&nbsp;|&nbsp;&#728;&nbsp;&#180;&nbsp;|&nbsp;&#728;&nbsp;&#180;</div>
+  <h1>A Close Reader&rsquo;s Glossary</h1>
+  <p class="subtitle">Terms of prosody, rhetoric, and analysis &mdash; compiled from a line-by-line reading of Shakespeare&rsquo;s Sonnet 1</p>
+</header>
+
+<nav id="index" aria-label="Term index">
+  <div class="filterbox"><input type="search" id="filter" placeholder="filter the terms&hellip;" aria-label="Filter terms"></div>
+
+  <div class="idx-group"><h3>Forms &amp; Structures</h3>
+  <ul class="idx-links">
+    <li><a href="#sonnet">sonnet</a></li>
+    <li><a href="#english-sonnet">English (Shakespearean) sonnet</a></li>
+    <li><a href="#petrarchan-sonnet">Petrarchan (Italian) sonnet</a></li>
+    <li><a href="#stanza">stanza</a></li>
+    <li><a href="#quatrain">quatrain</a></li>
+    <li><a href="#couplet">couplet</a></li>
+    <li><a href="#octave">octave</a></li>
+    <li><a href="#sestet">sestet</a></li>
+    <li><a href="#volta">volta</a></li>
+  </ul></div>
+
+  <div class="idx-group"><h3>Meter &amp; Rhythm</h3>
+  <ul class="idx-links">
+    <li><a href="#meter">meter</a></li>
+    <li><a href="#foot">foot</a></li>
+    <li><a href="#iamb">iamb</a></li>
+    <li><a href="#trochee">trochee</a></li>
+    <li><a href="#spondee">spondee</a></li>
+    <li><a href="#pyrrhic">pyrrhic</a></li>
+    <li><a href="#iambic-pentameter">iambic pentameter</a></li>
+    <li><a href="#stress">stress &amp; ictus</a></li>
+    <li><a href="#scansion">scansion</a></li>
+    <li><a href="#substitution">metrical substitution</a></li>
+    <li><a href="#elision">elision</a></li>
+    <li><a href="#syncope">syncope</a></li>
+    <li><a href="#caesura">caesura</a></li>
+    <li><a href="#end-stopped">end-stopped line</a></li>
+    <li><a href="#enjambment">enjambment</a></li>
+  </ul></div>
+
+  <div class="idx-group"><h3>Sound &amp; Rhyme</h3>
+  <ul class="idx-links">
+    <li><a href="#alliteration">alliteration</a></li>
+    <li><a href="#sibilance">sibilance</a></li>
+    <li><a href="#assonance">assonance</a></li>
+    <li><a href="#consonance">consonance</a></li>
+    <li><a href="#plosive">plosive</a></li>
+    <li><a href="#dental">dental</a></li>
+    <li><a href="#rhyme">rhyme</a></li>
+    <li><a href="#rhyme-scheme">rhyme scheme</a></li>
+    <li><a href="#slant-rhyme">slant (near) rhyme</a></li>
+    <li><a href="#wrenched-rhyme">wrenched rhyme</a></li>
+    <li><a href="#internal-rhyme">internal rhyme</a></li>
+  </ul></div>
+
+  <div class="idx-group"><h3>Rhetoric &amp; Figures</h3>
+  <ul class="idx-links">
+    <li><a href="#enthymeme">enthymeme</a></li>
+    <li><a href="#syllogism">syllogism</a></li>
+    <li><a href="#antithesis">antithesis</a></li>
+    <li><a href="#oxymoron">oxymoron</a></li>
+    <li><a href="#paradox">paradox</a></li>
+    <li><a href="#pun">pun</a></li>
+    <li><a href="#homophone">homophone</a></li>
+    <li><a href="#personification">personification</a></li>
+    <li><a href="#metaphor">metaphor</a></li>
+    <li><a href="#emblem">emblem</a></li>
+    <li><a href="#allusion">allusion</a></li>
+    <li><a href="#apposition">apposition</a></li>
+    <li><a href="#register">register</a></li>
+    <li><a href="#diction">diction</a></li>
+  </ul></div>
+
+  <div class="idx-group"><h3>Grammar in the Service of Analysis</h3>
+  <ul class="idx-links">
+    <li><a href="#vocative">vocative</a></li>
+    <li><a href="#imperative">imperative</a></li>
+    <li><a href="#copula">copula</a></li>
+    <li><a href="#genitive">genitive</a></li>
+    <li><a href="#gerund">gerund</a></li>
+    <li><a href="#modal">modal verb</a></li>
+    <li><a href="#participle">participle</a></li>
+    <li><a href="#antecedent">antecedent</a></li>
+    <li><a href="#demonstrative">demonstrative</a></li>
+  </ul></div>
+
+  <div class="idx-group"><h3>Text &amp; Context</h3>
+  <ul class="idx-links">
+    <li><a href="#quarto">Quarto (1609)</a></li>
+    <li><a href="#substance-accident">substance &amp; accident</a></li>
+    <li><a href="#platonic-form">Platonic form</a></li>
+  </ul></div>
+
+  <p id="nomatch">No terms match.</p>
+</nav>
+
+<main>
+
+<h2><span class="ordinal">I</span>Forms &amp; Structures</h2>
+<hr class="rule">
+
+<article class="entry" id="sonnet">
+<h3>sonnet <span class="etym">Italian sonetto, &ldquo;little song&rdquo;</span></h3>
+<p>A fourteen-line lyric poem, in English almost always in iambic pentameter, organized by a fixed rhyme scheme into a shape that is also an argument. The form arrived in English in the 1530s&ndash;40s when Sir Thomas Wyatt translated Petrarch and the Earl of Surrey reworked the form into the three-quatrains-and-a-couplet pattern Shakespeare inherited. What makes a sonnet a sonnet is not just the count of lines but the expectation of a <em>turn</em> &mdash; a place where the poem's thought pivots, complicates, or reverses (see <a href="#volta">volta</a>).</p>
+<p>The two great species are the <a href="#petrarchan-sonnet">Petrarchan</a> and the <a href="#english-sonnet">English</a>; the form's history is largely the history of poets exploiting the difference. Sonnets also travel in <em>sequences</em> &mdash; Petrarch's <em>Canzoniere</em>, Sidney's <em>Astrophil and Stella</em>, Spenser's <em>Amoretti</em>, Shakespeare's 154 &mdash; where individual poems talk to each other, revise each other's claims, and build long arcs (Sonnet 1's procreation argument, abandoned by Sonnet 18 for the immortality of verse, is such an arc).</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="english-sonnet">
+<h3>English (Shakespearean) sonnet</h3>
+<p>Three quatrains and a closing couplet, rhymed <b>abab cdcd efef gg</b>. The scheme uses seven rhyme sounds where the Italian form uses four or five &mdash; a practical adaptation to English, which is far poorer in rhymes than Italian &mdash; and it creates a fundamentally different argumentative machine: three separate runs at the subject, each quatrain free to restate, escalate, or reverse, and then a couplet that can summarize, ironize, or (as in Sonnet 1) stop arguing altogether and issue a verdict.</p>
+<p>The form gives the poet four possible seams (lines 5, 9, 13, or none) where the Italian form has essentially one. Shakespeare often keeps the Italianate habit of turning at line 9, but his most characteristic effects come from the couplet &mdash; a two-line epigram with the whole poem's weight behind it:</p>
+<blockquote class="verse"><span class="l">For thy sweet love remembered such wealth brings</span><span class="l">That then I scorn to change my state with kings.</span><cite>&mdash; Shakespeare, Sonnet 29</cite></blockquote>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> Each quatrain does distinct work &mdash; universal law, personal accusation, praise-then-trap &mdash; and the couplet changes speech act entirely, from argument to ultimatum.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="petrarchan-sonnet">
+<h3>Petrarchan (Italian) sonnet</h3>
+<p>An eight-line <a href="#octave">octave</a> rhymed <b>abbaabba</b> followed by a six-line <a href="#sestet">sestet</a> on new rhymes (commonly cdecde or cdcdcd). The rhyme scheme itself builds the 8/6 division: the octave's envelope rhymes close a chamber, and the new sounds at line 9 open a door. The classic deployment sets a problem in the octave and answers, complicates, or transcends it in the sestet. Milton's sonnet on his blindness spends eight lines in near-despair, then turns on a personified voice:</p>
+<blockquote class="verse"><span class="l">But patience, to prevent</span><span class="l">That murmur, soon replies, &ldquo;God doth not need</span><span class="l">Either man's work or his own gifts&hellip;&rdquo;</span><cite>&mdash; Milton, &ldquo;When I Consider How My Light Is Spent&rdquo;</cite></blockquote>
+<p>Beyond the form, <em>Petrarchan</em> names a set of conventions the English sonneteers inherited and wrestled with: the idealized, unattainable beloved; the &ldquo;cruel fair&rdquo; who withholds pity; love as fire and ice, war and servitude; the catalogue of the beloved's features. Shakespeare works these conventions constantly, usually against the grain &mdash; Sonnet 130 (&ldquo;My mistress' eyes are nothing like the sun&rdquo;) demolishes the catalogue, and Sonnet 1 collapses the cruel-beloved convention into a single person who is both the disdainful fair and the suffering lover: <em>to thy sweet self too cruel</em>.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="stanza">
+<h3>stanza <span class="etym">Italian, &ldquo;room&rdquo;</span></h3>
+<p>A grouped set of lines forming a recurring unit within a poem, usually marked by a repeated pattern of rhyme and meter &mdash; the paragraph of verse. The etymology is worth keeping: each stanza is a <em>room</em>, and a poem in stanzas is a house you move through, each chamber the same shape. Stanzas are named by their line count and pattern: the couplet (2), tercet (3), quatrain (4), rhyme royal (7), ottava rima (8), Spenserian stanza (9). Strictly speaking, a sonnet's quatrains are not separate stanzas &mdash; the sonnet is a single fourteen-line stanza with internal divisions &mdash; but the terms are commonly borrowed for its parts.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="quatrain">
+<h3>quatrain <span class="etym">French quatre, &ldquo;four&rdquo;</span></h3>
+<p>A four-line unit of verse, the workhorse of English poetry. Its common rhyme patterns each have a distinct feel: <b>abab</b> (cross-rhyme, the sonnet's choice) alternates and propels; <b>abba</b> (envelope rhyme) encloses, holding the middle lines inside the outer pair, as in Tennyson's <em>In Memoriam</em>; <b>aabb</b> breaks into two couplets; <b>abcb</b> (ballad rhyme) leaves half the lines unrhymed and moves fastest of all. In the English sonnet each quatrain is a single move in the argument &mdash; which is why analysis of a Shakespeare sonnet so often proceeds quatrain by quatrain, asking what job each one performs.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="couplet">
+<h3>couplet</h3>
+<p>Two consecutive rhymed lines. When both lines are iambic pentameter and the syntax closes with the rhyme, it is a <em>heroic couplet</em> &mdash; the engine of Chaucer, Dryden, and Pope, whose end-stopped couplets snap shut like epigrams:</p>
+<blockquote class="verse"><span class="l">True wit is nature to advantage dressed,</span><span class="l">What oft was thought, but ne'er so well expressed.</span><cite>&mdash; Pope, An Essay on Criticism</cite></blockquote>
+<p>In the English sonnet the couplet is the final unit, and its compression is both its power and its notorious risk: it can clinch the poem or trivialize it (critics have long argued that some of Shakespeare's couplets tie a neat bow on poems too large for one). The strongest couplets change what the poem is doing rather than restating it. Sonnet 1's couplet stops describing and issues a command with a threat attached &mdash; a change of speech act, not a summary. In Shakespeare's plays, a closing couplet also signals an exit or an act's end to an audience hearing, not reading, the verse: <em>The play's the thing / Wherein I'll catch the conscience of the King.</em></p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="octave">
+<h3>octave <span class="etym">Latin octo, &ldquo;eight&rdquo;</span></h3>
+<p>The first eight lines of a Petrarchan sonnet, rhymed abbaabba, functioning as a unit &mdash; typically the statement of a situation, problem, or question that the sestet will answer. The term properly describes the Italian form, where the rhyme scheme actually builds the eight-line chamber. Applied to a Shakespearean sonnet (&ldquo;the octave of Sonnet 29&rdquo;), it is a rhetorical description, not a structural one: it means the first movement of the argument happens to occupy eight lines, since nothing in abab cdcd creates an eight-line unit. The borrowed usage is common and useful, but the distinction matters &mdash; the English form's own units are the quatrain and couplet.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="sestet">
+<h3>sestet <span class="etym">Italian sestetto, from sei, &ldquo;six&rdquo;</span></h3>
+<p>The final six lines of a Petrarchan sonnet, set on new rhyme sounds (cdecde, cdcdcd, and variants), delivering the response to the octave's problem &mdash; the resolution, consolation, counter-argument, or widened view. Because the sestet has no closing couplet in the strict Italian pattern, the Petrarchan sonnet tends to end with a dying fall or an opening-out rather than an epigrammatic snap; that difference in endings is one of the deepest temperamental differences between the two forms. As with <a href="#octave">octave</a>, applying the term to Shakespeare's last six lines is a loose rhetorical convenience: his form gives those lines a seam of their own at line 13, where quatrain yields to couplet.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="volta">
+<h3>volta <span class="etym">Italian, &ldquo;turn&rdquo;</span></h3>
+<p>The turn in a sonnet's thought &mdash; the pivot where the argument changes direction, the mood reverses, or the answer arrives. In the Petrarchan form the volta belongs at line 9, the seam between octave and sestet, and the new rhymes announce it. In the English form the volta can fall at line 9 by inherited habit, at line 13 with the couplet, at both, or elsewhere. The signal words are often conjunctions doing sudden work: <em>But</em>, <em>Yet</em>, <em>Then</em>. Sonnet 29 turns on one at line 9:</p>
+<blockquote class="verse"><span class="l">Yet in these thoughts myself almost despising,</span><span class="l">Haply I think on thee, and then my state,</span><span class="l">Like to the lark at break of day arising</span><span class="l">From sullen earth, sings hymns at heaven's gate&hellip;</span><cite>&mdash; Shakespeare, Sonnet 29</cite></blockquote>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> The sharpest turn comes early &mdash; <em>But thou</em> at line 5, swinging from universal law to personal accusation &mdash; with a second, tonal turn at line 9 (back to praise) and the decisive one at line 13, where description becomes ultimatum. A useful reminder that &ldquo;the&rdquo; volta is often several.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<h2><span class="ordinal">II</span>Meter &amp; Rhythm</h2>
+<hr class="rule">
+
+<article class="entry" id="meter">
+<h3>meter <span class="etym">Greek metron, &ldquo;measure&rdquo;</span></h3>
+<p>The organized rhythm of verse &mdash; a recurring, countable pattern that the language is arranged to fit, and against which every departure becomes audible. English meter is <em>accentual-syllabic</em>: it counts both syllables and stresses, arranged into <a href="#foot">feet</a>. (Other systems exist: pure accentual meter counts only stresses, as in Old English and nursery rhymes; syllabic meter counts only syllables, as in French; quantitative meter, as in Greek and Latin, measures syllable length rather than stress.)</p>
+<p>A meter is named by its foot and its line length: iambic <em>pentameter</em> (five feet), trochaic <em>tetrameter</em> (four), iambic <em>hexameter</em> (six, the &ldquo;alexandrine&rdquo;). The essential point is that meter is an expectation, not a straitjacket &mdash; the pattern exists so that variations from it can carry meaning. A perfectly regular line and a roughened one <em>say different things</em>, and reading meter well means hearing the conversation between the pattern and the sentence laid over it.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="foot">
+<h3>foot</h3>
+<p>The repeating unit of accentual-syllabic meter: a fixed little pattern of stressed (&#180;) and unstressed (&#728;) syllables. The principal feet in English:</p>
+<p><b>iamb</b> (&#728; &#180;) <em>desire</em> &ensp;&bull;&ensp; <b>trochee</b> (&#180; &#728;) <em>garden</em> &ensp;&bull;&ensp; <b>spondee</b> (&#180; &#180;) <em>heartbreak</em> &ensp;&bull;&ensp; <b>pyrrhic</b> (&#728; &#728;) <em>in the</em> &ensp;&bull;&ensp; <b>anapest</b> (&#728; &#728; &#180;) <em>intervene</em> &ensp;&bull;&ensp; <b>dactyl</b> (&#180; &#728; &#728;) <em>murmuring</em></p>
+<p>Coleridge wrote a mnemonic poem for his son that performs each foot as it names it &mdash; still the best way to fix them in the ear:</p>
+<blockquote class="verse"><span class="l">Trochee trips from long to short;</span><span class="l">From long to long in solemn sort</span><span class="l">Slow Spondee stalks; strong foot! yet ill able</span><span class="l">Ever to come up with Dactyl trisyllable.</span><span class="l">Iambics march from short to long;&mdash;</span><span class="l">With a leap and a bound the swift Anapaests throng.</span><cite>&mdash; Coleridge, &ldquo;Metrical Feet&rdquo;</cite></blockquote>
+<p>A foot is a unit of scansion, not of grammar &mdash; foot divisions cut across words freely (<em>with SELF | sub-STAN | tial FUEL</em> splits <em>substantial</em> over two feet).</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="iamb">
+<h3>iamb <span class="etym">Greek iambos</span></h3>
+<p>A foot of one unstressed syllable followed by one stressed: da-DUM. <em>be-HOLD</em>, <em>de-SIRE</em>, <em>the WORLD</em>. The iamb is the default heartbeat of English verse because it is close to the default rise of English speech &mdash; our articles and prepositions are light, our content words carry weight, so ordinary sentences fall into rising rhythm with little coaxing (&ldquo;I'd like a cup of coffee&rdquo; is nearly perfect iambic tetrameter). This naturalness is precisely what makes iambic verse capacious: it can sound like talk (<em>But soft, what light through yonder window breaks?</em>) or like ceremony, depending on everything else the poet does.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="trochee">
+<h3>trochee <span class="etym">Greek trochaios, &ldquo;running&rdquo;</span></h3>
+<p>A foot of one stressed syllable followed by one unstressed: DUM-da. <em>PI-ty</em>, <em>GAR-den</em>, <em>TY-ger</em>. Sustained trochaic meter has an incantatory, driving quality &mdash; English associates it with spells, chants, and the uncanny:</p>
+<blockquote class="verse"><span class="l">Double, double toil and trouble;</span><span class="l">Fire burn and cauldron bubble.</span><cite>&mdash; Shakespeare, Macbeth (the witches)</cite></blockquote>
+<blockquote class="verse"><span class="l">Tyger Tyger, burning bright,</span><span class="l">In the forests of the night&hellip;</span><cite>&mdash; Blake, &ldquo;The Tyger&rdquo;</cite></blockquote>
+<p>Far more common than whole trochaic poems is the <em>initial trochaic substitution</em> in iambic verse: flipping the first foot to open a line on a stress. Commands and new movements often begin this way &mdash; the stress lands on the door as it opens.</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> <em>MAK-ing a famine&hellip;</em>, <em>THOU that art now&hellip;</em>, <em>PI-ty the world&hellip;</em> &mdash; each new movement of the poem opens on a flipped first foot.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="spondee">
+<h3>spondee <span class="etym">Greek sponde, &ldquo;libation&rdquo; (from solemn chants at offerings)</span></h3>
+<p>A foot of two stressed syllables: DUM-DUM. <em>BRIGHT EYES</em>, <em>MAK'ST WASTE</em>, <em>HEART-BREAK</em>. English has no purely spondaic poems &mdash; the language cannot sustain stress-on-stress for long &mdash; so the spondee lives as a substitution, and its effect is weight: the line slows and plants itself twice. Poets reach for it when the sense is heavy, effortful, or emphatic. Pope's famous demonstration line about labor enacts labor:</p>
+<blockquote class="verse"><span class="l">When Ajax strives some rock's vast weight to throw,</span><span class="l">The line too labours, and the words move slow&hellip;</span><cite>&mdash; Pope, An Essay on Criticism</cite></blockquote>
+<p>And Milton piles spondees to make Hell's geography exhausting to cross: <em>Rocks, caves, lakes, fens, bogs, dens, and shades of death</em>.</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> <em>LIGHT'S FLAME</em> in line 6 is the brake that makes the self-consuming line slow to say; <em>mak'st WASTE</em> grinds two stresses together on the accusation.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="pyrrhic">
+<h3>pyrrhic <span class="etym">Greek pyrrhiche, a light war-dance</span></h3>
+<p>A foot of two unstressed syllables: da-da. The spondee's opposite and frequent companion &mdash; a pyrrhic before a spondee (&#728; &#728; &#180; &#180;, sometimes called an &ldquo;ionic&rdquo; unit) lets a line coast and then land hard: <em>and the DEEP SEA</em>. Pyrrhics are where a line picks up speed; a stretch of them makes verse skim. Since every foot needs somewhere for the beat to fall, some metrists deny the pyrrhic exists at all and &ldquo;promote&rdquo; one of its syllables to a light stress &mdash; a useful reminder that scansion describes tendencies in performance, not laws of nature.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="iambic-pentameter">
+<h3>iambic pentameter <span class="etym">Greek penta, &ldquo;five&rdquo;</span></h3>
+<p>Five iambic feet; ten syllables alternating light-heavy. The great meter of English &mdash; the line of Chaucer, of the sonnet, of all blank verse drama, of Milton's epic. Its length is its secret: four-beat lines want to break into two halves and swing (ballads, hymns, nursery rhymes), but the five-beat line is asymmetrical, refuses the singsong, and holds about as much as one comfortable breath of speech. Christopher Marlowe made it the sound of English drama &mdash; Jonson called it &ldquo;Marlowe's mighty line&rdquo; &mdash; and Shakespeare spent a career loosening it. Unrhymed, it is <em>blank verse</em>; rhymed in fives and threes it makes the sonnet's fabric:</p>
+<blockquote class="verse"><span class="l">Shall I | compare | thee to | a sum|mer's day?</span><span class="l">Thou art | more love|ly and | more tem|perate.</span><cite>&mdash; Shakespeare, Sonnet 18</cite></blockquote>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="stress">
+<h3>stress &amp; ictus</h3>
+<p>Two terms scansion needs to keep apart. <b>Stress</b> is a fact about language: the relative emphasis a syllable receives in ordinary pronunciation (<em>OR-na-ment</em>, not <em>or-na-MENT</em>). <b>Ictus</b> is a fact about meter: the position in the abstract pattern where the beat falls (in iambic verse, the even syllables). Usually stress and ictus coincide &mdash; that is what &ldquo;regular&rdquo; means. The interesting moments are the mismatches: when a word's natural stress fights the position the meter assigns it, the line pulls against itself. Polysyllables at line-end are a classic site of this tension &mdash; the meter asks <em>ornament</em> and <em>niggarding</em> to carry a beat on their weak final syllables, and the resulting instability is an effect, not an error (see <a href="#wrenched-rhyme">wrenched rhyme</a>).</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="scansion">
+<h3>scansion <span class="etym">Latin scandere, &ldquo;to climb&rdquo;</span></h3>
+<p>The practice of marking a line's meter &mdash; dividing it into feet and marking stressed and unstressed syllables &mdash; in order to see where the verse is regular and where it varies. Conventional marks are the ictus (&#180; or /) for stress and the breve (&#728; or x) for unstressed; in plain text, capitals serve:</p>
+<p><span class="scan">FEED'ST thy | LIGHT'S FLAME | with SELF | sub-STAN | tial FUEL</span></p>
+<p>Scansion is a tool of interpretation, not a spelling test: reasonable readers scan borderline syllables differently, and the goal is never the labels themselves but what the deviations reveal &mdash; a spondee braking the line where the sense is heavy, a trochee stressing a command, a stumble at the exact word where the poem buries something. Scan a line, then ask <em>why here?</em></p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="substitution">
+<h3>metrical substitution</h3>
+<p>Replacing an expected foot with a different one &mdash; the licensed variations that keep metered verse from ticking like a clock. The common repertory in iambic verse: the <b>initial trochee</b> (flipping the first foot; so common it barely registers as variation), the <b>spondee</b> anywhere weight is wanted, the <b>pyrrhic</b> where the line should skim, and the <b>feminine ending</b> &mdash; an extra unstressed eleventh syllable, as in the most famous line in English: <em>To be, or not to be, that is the ques-tion</em>. Substitutions are expressive exactly because the underlying pattern persists: the ear keeps the iambic grid and registers each departure against it. A useful rule of thumb from the reading of any poem: note where the substitutions cluster, because that is where the poem is working hardest.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="elision">
+<h3>elision <span class="etym">Latin elidere, &ldquo;to strike out&rdquo;</span></h3>
+<p>The suppression of a vowel or syllable so that a word occupies fewer metrical positions &mdash; the all-purpose tool for fitting English words to a syllable-counting line. Familiar forms: <em>o'er</em>, <em>'tis</em>, <em>ne'er</em>, <em>th'expense</em>. In careful early modern printing the apostrophe marks exactly this omission, so the apostrophes in a Shakespeare text are often metrical instructions:</p>
+<blockquote class="verse"><span class="l">Th'expense of spirit in a waste of shame</span><span class="l">Is lust in action&hellip;</span><cite>&mdash; Shakespeare, Sonnet 129</cite></blockquote>
+<p>Elision between words (the/expense) is distinct from the internal vowel-drop called <a href="#syncope">syncope</a>, though the terms overlap in practice.</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> <em>Feed'st</em> is <em>feedest</em> with the vowel struck out &mdash; contracted to keep line 6 at ten syllables.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="syncope">
+<h3>syncope <span class="etym">Greek synkope, &ldquo;a cutting up&rdquo;</span></h3>
+<p>Elision inside a word: the loss of an unstressed medial vowel or syllable. English does this constantly in speech &mdash; <em>ev'ry</em>, <em>gen'ral</em>, <em>med'cine</em>, <em>heav'n</em> &mdash; and poets exploit it silently: a word like <em>murmuring</em> or <em>flattering</em> can count as two syllables or three depending on what the line needs, with or without an apostrophe to signal the choice. Editors scanning early modern verse routinely assume syncope where the count demands it. It is the reader's job, when a line seems a syllable over, to check whether some polysyllable is meant to compress before concluding the meter is rough.</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> <em>buriest</em> in line 11 either syncopates to two syllables (BUR-yest) or leaves the line eleven syllables long &mdash; most editors take the syncope, though the small stumble at exactly that word suits a line about burial.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="caesura">
+<h3>caesura <span class="etym">Latin caedere, &ldquo;to cut&rdquo;</span></h3>
+<p>A pause or break within a line of verse, where sense and syntax make the voice stop &mdash; usually at punctuation, and distinct from the pause at the line's end. In classical prosody the term had a strict technical meaning (a word-break within a foot, with rules about placement); in English it is used loosely for the internal pause wherever it falls. Position matters: a <b>medial</b> caesura near the middle is the default balance point &mdash; <em>To err is human, || to forgive, divine</em> (Pope); an <b>initial</b> caesura, very early, throws the line off balance; a <b>terminal</b> caesura, very late, delays the close. Shakespeare's most famous line uses a medial pause to enact hesitation itself:</p>
+<blockquote class="verse"><span class="l">To be, or not to be &mdash; that is the question&hellip;</span><cite>&mdash; Shakespeare, Hamlet</cite></blockquote>
+<p>Lines without any caesura run unbroken, and the contrast between broken and unbroken lines is one of the quietest tools of pacing a poet has.</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> <em>But thou, || contracted&hellip;</em> is an unusually early caesura, unbalancing line 5 as the accusation lands; <em>Pity the world, || or else this glutton be</em> splits the couplet's opening line into command and consequence.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="end-stopped">
+<h3>end-stopped line</h3>
+<p>A line whose syntax completes, or reaches a natural pause, at the line break &mdash; typically marked by punctuation. End-stopping aligns the units of grammar with the units of verse, giving each line the finish of a self-contained statement; heavily end-stopped verse feels measured, lapidary, formal. Early Shakespeare and the whole heroic-couplet tradition are strongly end-stopped:</p>
+<blockquote class="verse"><span class="l">Two households, both alike in dignity,</span><span class="l">In fair Verona, where we lay our scene,</span><span class="l">From ancient grudge break to new mutiny,</span><span class="l">Where civil blood makes civil hands unclean.</span><cite>&mdash; Shakespeare, Romeo and Juliet, Prologue</cite></blockquote>
+<p>Sonnet 1 is heavily end-stopped &mdash; nearly every line closes on punctuation &mdash; which makes its one stretch of run-on syntax (lines 9&ndash;11) stand out; see <a href="#enjambment">enjambment</a>.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="enjambment">
+<h3>enjambment <span class="etym">French enjamber, &ldquo;to stride over&rdquo;</span></h3>
+<p>The running of a sentence past the line break, so that the sense &ldquo;strides over&rdquo; into the next line without pause. Enjambment sets grammar against verse: the line ends but the thought doesn't, and the suspended instant at the break becomes expressive &mdash; anticipation, momentum, vertigo, or the small shock of a delayed word. Late Shakespeare enjambs freely, and the loosened line is part of the late style's music:</p>
+<blockquote class="verse"><span class="l">&hellip;We are such stuff</span><span class="l">As dreams are made on, and our little life</span><span class="l">Is rounded with a sleep.</span><cite>&mdash; Shakespeare, The Tempest</cite></blockquote>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> Lines 9&ndash;10 enjamb while the vocative hangs without a verb &mdash; two suspended lines of praise &mdash; so that <em>buriest</em>, when it finally arrives in line 11, lands with the force of a sprung trap.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<h2><span class="ordinal">III</span>Sound &amp; Rhyme</h2>
+<hr class="rule">
+
+<article class="entry" id="alliteration">
+<h3>alliteration <span class="etym">Latin ad + littera, &ldquo;to the letter&rdquo;</span></h3>
+<p>The repetition of initial consonant sounds in nearby words &mdash; sounds, not spellings (<em>known</em> and <em>night</em> alliterate; <em>cat</em> and <em>city</em> do not). The oldest structural device in English verse: Old English poetry was organized by alliteration rather than rhyme, and the instinct never left the language (<em>kith and kin</em>, <em>time and tide</em>). In later verse it binds words into constellations the ear links before the mind does:</p>
+<blockquote class="verse"><span class="l">Full fathom five thy father lies;</span><span class="l">Of his bones are coral made&hellip;</span><cite>&mdash; Shakespeare, The Tempest (Ariel's song)</cite></blockquote>
+<p>Alliteration also slows a line &mdash; each repeated onset asks the ear to hold the new instance against the last &mdash; and Shakespeare knew its excesses well enough to mock them (&ldquo;Whereat with blade, with bloody blameful blade, / He bravely broached his boiling bloody breast&rdquo; &mdash; the ridiculous playlet in <em>A Midsummer Night's Dream</em>).</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> The f of <em>Feed'st / flame / fuel</em> and l of <em>light's / flame / self / fuel</em> knit line 6 into the poem's slowest, most self-consuming music.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="sibilance">
+<h3>sibilance <span class="etym">Latin sibilare, &ldquo;to hiss&rdquo;</span></h3>
+<p>The clustering of hissing consonants &mdash; s, z, sh, and their kin (the <em>sibilants</em>). A subtype of alliteration when the sounds begin words, though the term covers the hiss wherever it falls. Its effects run from whisper and hush to menace, depending on context; the sounds themselves are neutral, and the surrounding sense tunes them. The famous opening of Sonnet 30 uses sibilance as quietness &mdash; thought settling into itself:</p>
+<blockquote class="verse"><span class="l">When to the sessions of sweet silent thought</span><span class="l">I summon up remembrance of things past&hellip;</span><cite>&mdash; Shakespeare, Sonnet 30</cite></blockquote>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> Line 6 hisses while it burns (<em>Feed'st, light's, self, substantial</em> &mdash; five sibilants in ten syllables); line 8 hisses while it accuses (<em>self, sweet, self</em>).</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="assonance">
+<h3>assonance <span class="etym">Latin assonare, &ldquo;to answer with sound&rdquo;</span></h3>
+<p>The repetition of vowel sounds in nearby words whose consonants differ &mdash; rhyme's inner lining. <em>Light / thine / eyes</em> share a vowel without rhyming. Because vowels are where a line's music and pace live (open vowels slow and resonate; short ones clip along), assonance is often the device behind an effect a reader feels but can't name. Tennyson, the great vowel-painter, builds a whole drowsy afternoon from long o's and m's:</p>
+<blockquote class="verse"><span class="l">The moan of doves in immemorial elms,</span><span class="l">And murmuring of innumerable bees.</span><cite>&mdash; Tennyson, The Princess</cite></blockquote>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="consonance">
+<h3>consonance</h3>
+<p>The repetition of consonant sounds within or at the ends of nearby words &mdash; alliteration's mirror, working at the middles and ends rather than the beginnings. <em>Struts and frets</em> chime on the -ts; <em>blank</em> and <em>think</em> on the -nk. Macbeth's despair gets much of its bitter texture from clotted consonance:</p>
+<blockquote class="verse"><span class="l">Life's but a walking shadow, a poor player</span><span class="l">That struts and frets his hour upon the stage&hellip;</span><cite>&mdash; Shakespeare, Macbeth</cite></blockquote>
+<p>End-consonance with differing vowels (<em>bend / band</em>) is one of the standard recipes for <a href="#slant-rhyme">slant rhyme</a>.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="plosive">
+<h3>plosive</h3>
+<p>A consonant produced by fully stopping the airflow and releasing it in a small burst: p, b, t, d, k, g (also called &ldquo;stops&rdquo;). Phonetics vocabulary, but indispensable for describing verse texture: plosives are the percussive consonants, and clustering them makes a line punchy, clotted, or hard to say fast &mdash; the mouth must close completely for each one. Doubling a plosive across adjacent words (<em>bud buriest</em>, <em>blood-boltered</em>) forces two full closures in succession, a physical stutter the poet can spend on a violent or effortful moment. The opposite texture &mdash; lines built on vowels, liquids (l, r), and nasals (m, n) &mdash; flows without obstruction.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="dental">
+<h3>dental</h3>
+<p>A consonant articulated with the tongue at or near the teeth. In discussions of English verse the term usually gathers t and d with the two th sounds &mdash; voiceless as in <em>thin</em>, voiced as in <em>thine</em>. The dentals are light, clipped, front-of-the-mouth sounds; a run of them (<em>Thy self thy foe, to thy sweet self too cruel</em>) taps rather than booms. Early modern English gave poets an unusually rich dental palette because the pronoun system itself was dental: <em>thou, thee, thy, thine, that, this</em> &mdash; so any passage of intimate second-person address comes pre-loaded with the sound.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="rhyme">
+<h3>rhyme</h3>
+<p>The correspondence of sounds at the ends of words: identical vowel and following consonants, with a different sound before the vowel (<em>increase / decease</em>; <em>day / May</em>). A full (or &ldquo;perfect&rdquo;) rhyme on a single stressed syllable is a <em>masculine</em> rhyme (<em>be / thee</em>); rhyme on a stressed syllable plus an unstressed one is <em>feminine</em> (<em>ever / never</em>). Rhyme is memory-architecture &mdash; it binds line-ends into pairs the ear holds together &mdash; and at its best the binding is semantic as well as sonic: the rhymed words comment on each other. Historical pronunciation matters when reading older verse: pairs that look broken to modern eyes (<em>love / prove</em>, <em>die / memory</em>) were full rhymes, or nearer to full, in the poet's English.</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> <em>increase / decease</em> is rhyme doing argument: two words from one Latin root (<em>cedere</em>, to go), differing only in prefixes that point in opposite directions &mdash; growth and death as the same verb reversed.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="rhyme-scheme">
+<h3>rhyme scheme</h3>
+<p>The pattern of end rhymes in a stanza or poem, notated by assigning a letter to each new sound: the Shakespearean sonnet's <b>abab cdcd efef gg</b>, the Petrarchan octave's <b>abbaabba</b>, the <em>In Memoriam</em> stanza's <b>abba</b>, terza rima's interlocking <b>aba bcb cdc</b>. A rhyme scheme is not bookkeeping but architecture: it determines where the ear expects closure, how large the units of thought can be, and where the seams fall &mdash; which is why the Italian and English sonnets, identical in length and meter, are different machines. Reading a poem's scheme is the fastest way to see its skeleton.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="slant-rhyme">
+<h3>slant (near) rhyme</h3>
+<p>Rhyme that is deliberately inexact &mdash; the sounds approach without matching: shared final consonants with different vowels (<em>Room / Storm</em>), or shared vowels with different consonants. Also called half rhyme, off rhyme, or pararhyme. Slant rhyme withholds the click of full closure, and poets use that withholding expressively &mdash; unease, irresolution, a promise not quite kept. Emily Dickinson made it a signature:</p>
+<blockquote class="verse"><span class="l">I heard a Fly buzz &mdash; when I died &mdash;</span><span class="l">The Stillness in the Room</span><span class="l">Was like the Stillness in the Air &mdash;</span><span class="l">Between the Heaves of Storm &mdash;</span><cite>&mdash; Dickinson, &ldquo;I heard a Fly buzz&rdquo;</cite></blockquote>
+<p>When reading older verse, distinguish true slant rhyme from pairs that merely <em>became</em> slant as pronunciation drifted (see <a href="#rhyme">rhyme</a>).</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="wrenched-rhyme">
+<h3>wrenched rhyme</h3>
+<p>A rhyme achieved by forcing stress onto a syllable that doesn't naturally carry it &mdash; typically a polysyllable's weak final syllable dragged into the beat to meet a stressed monosyllable: <em>spring / niggard-ING</em>, or the ballad convention of <em>countree</em> for <em>country</em>. The ear registers the strain: the rhyme technically lands, but it doesn't sit down. In ballads and comic verse the wrench is cheerfully conventional; in art verse it is usually expressive &mdash; a rhyme that won't settle, closing a passage on instability. It is the audible symptom of the stress-versus-ictus conflict described under <a href="#stress">stress &amp; ictus</a>.</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> The third quatrain closes on <em>spring / niggarding</em> &mdash; a rhyme that doesn't quite seat itself, fitting a line about something spoiled.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="internal-rhyme">
+<h3>internal rhyme</h3>
+<p>Rhyme occurring within a line rather than at its end &mdash; between a word mid-line and the line's end, or between two words inside the same or neighboring lines (<em>thou / now</em> chiming inside a single line is internal near-rhyme). Internal rhyme thickens the sound-weave and can create a secondary rhythm inside the metrical one. Poe built entire poems on it:</p>
+<blockquote class="verse"><span class="l">Once upon a midnight dreary, while I pondered, weak and weary&hellip;</span><cite>&mdash; Poe, &ldquo;The Raven&rdquo;</cite></blockquote>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<h2><span class="ordinal">IV</span>Rhetoric &amp; Figures</h2>
+<hr class="rule">
+
+<article class="entry" id="enthymeme">
+<h3>enthymeme <span class="etym">Greek enthymema, &ldquo;a thing held in mind&rdquo;</span></h3>
+<p>A syllogism with a premise left unstated, because the audience is expected to supply it. Where the full argument runs <em>all beautiful things should reproduce; you are beautiful; therefore you should reproduce</em>, the enthymeme says only &ldquo;you're beautiful &mdash; have a child&rdquo; and lets the hearer complete it. Aristotle called the enthymeme the fundamental unit of rhetoric, as the syllogism is of logic: persuasion works on probabilities and shared assumptions rather than proof, and the gap is a feature &mdash; an audience that completes an argument itself has, in a small way, already agreed with it. The suppressed premise is also the argument's most defended point, since disputing it requires first noticing it exists.</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> <em>From fairest creatures we desire increase</em> plants the major premise as universal consensus, so that <em>But thou</em> arrives not as a debatable claim but as the naming of an exception to what &ldquo;everyone&rdquo; already holds.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="syllogism">
+<h3>syllogism <span class="etym">Greek syllogismos, &ldquo;a reckoning together&rdquo;</span></h3>
+<p>The basic form of deductive argument: a major premise, a minor premise, and a conclusion that follows necessarily. <em>All men are mortal; Socrates is a man; therefore Socrates is mortal.</em> Poems rarely state syllogisms outright, but many are built on syllogistic skeletons &mdash; Marvell's &ldquo;To His Coy Mistress&rdquo; is the textbook case, its three verse paragraphs opening <em>Had we but world enough, and time&hellip;</em> / <em>But at my back I always hear&hellip;</em> / <em>Now therefore&hellip;</em> &mdash; if, but, therefore. Spotting the logical skeleton under a poem's figures (as under Sonnet 1's) is one of the most reliable ways into its structure; spotting where the logic quietly cheats is one of the most reliable ways into its depths.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="antithesis">
+<h3>antithesis <span class="etym">Greek, &ldquo;a placing against&rdquo;</span></h3>
+<p>The setting of contrasted ideas in balanced, parallel grammar, so the opposition is enacted by the sentence's own symmetry: <em>Not that I loved Caesar less, but that I loved Rome more</em> (Julius Caesar). The parallelism is what distinguishes antithesis from mere contrast &mdash; the matched structure invites the mind to weigh the two terms on the same scale. It is the master figure of argumentative verse, and Shakespeare's sonnets run on it: increase against decease, famine against abundance, waste against hoarding, <em>fair</em> against <em>foul</em>.</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> <em>Making a famine where abundance lies</em> is spatial antithesis &mdash; the opposites forced into the same place at the same moment, which is the specific perversity the poem is naming.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="oxymoron">
+<h3>oxymoron <span class="etym">Greek oxys + moros, &ldquo;sharp-dull&rdquo; &mdash; the word is its own example</span></h3>
+<p>A compressed contradiction: two terms that cancel each other, yoked into one phrase. <em>Tender churl. Sweet sorrow. Living death.</em> Where antithesis balances opposites across a sentence, the oxymoron welds them into a single unit, and the weld is the meaning &mdash; the phrase asserts that the contradiction is somehow true. Romeo, in love with being in love, speaks almost entirely in them:</p>
+<blockquote class="verse"><span class="l">O brawling love, O loving hate&hellip;</span><span class="l">O heavy lightness, serious vanity&hellip;</span><span class="l">Feather of lead, bright smoke, cold fire, sick health&hellip;</span><cite>&mdash; Shakespeare, Romeo and Juliet</cite></blockquote>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> <em>Tender churl</em> welds the poem's affection to its indictment &mdash; the method of the whole sonnet (praise with a demotion inside it) made visible in two words.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="paradox">
+<h3>paradox <span class="etym">Greek para + doxa, &ldquo;against expectation&rdquo;</span></h3>
+<p>A statement that appears self-contradictory or absurd yet proves, on examination, to contain a truth. The oxymoron is a paradox in miniature; the full paradox is an assertion the reader must work to resolve &mdash; and the work is the point, since the resolution reorganizes understanding. <em>Fair is foul, and foul is fair</em> (Macbeth) announces a world where the categories have traded places. Religious verse of the period lives on paradox (Donne's &ldquo;Death, thou shalt die&rdquo;), because its central mysteries are paradoxes.</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> <em>Mak'st waste in niggarding</em> &mdash; squandering by hoarding &mdash; is a genuine paradox with a genuine resolution: when the hoarded thing is perishable, saving it and losing it are the same act.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="pun">
+<h3>pun <span class="etym">also paronomasia</span></h3>
+<p>A play on a word's multiple meanings, or on two words of similar sound, holding both senses active at once. The pun's reputation as low humor obscures its serious work in Renaissance verse, where it lets one word carry two arguments simultaneously &mdash; Elizabethan writers treated it as a legitimate figure, and Shakespeare puns in his gravest moments. Mercutio dies on one: <em>ask for me tomorrow, and you shall find me a grave man</em>. Hamlet's first line in the play is one: <em>A little more than kin, and less than kind</em>. The period's most notorious is <em>die</em>, which meant both to perish and to reach sexual climax &mdash; a double sense that turns any Renaissance love poem about death into a poem about both.</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> <em>That beauty's rose might never die</em> carries the pun with full purpose in a poem urging a man to bed: he must die in one sense so beauty need not die in the other. <em>Lies</em> in line 7 (is situated / lies dormant / falsehood / lies in bed) is a quadruple play.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="homophone">
+<h3>homophone <span class="etym">Greek, &ldquo;same sound&rdquo;</span></h3>
+<p>Two distinct words pronounced identically: <em>heir / air</em>, <em>son / sun</em>, <em>too / two</em>. The homophone is the pun's raw material when the play crosses between separate words rather than senses of one word &mdash; and in verse meant for the ear, homophones are always potentially active whether the poet &ldquo;intends&rdquo; them or not. Richard III opens on a famous one, the new king's son/sun doing double duty: <em>Now is the winter of our discontent / Made glorious summer by this sun of York</em>. Historical pronunciation governs which homophones exist: <em>heir / air</em> was exact in Elizabethan English, and editors weigh such pairs when deciding what a line can mean.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="personification">
+<h3>personification <span class="etym">also prosopopoeia</span></h3>
+<p>The attribution of human form, agency, or feeling to abstractions, objects, or forces: Time with his scythe, Death who brags, Patience who replies. Personification turns concepts into actors, which is what allows a poem to have a plot among its ideas &mdash; the Sonnets are, among other things, a long war narrative whose antagonist is personified Time:</p>
+<blockquote class="verse"><span class="l">Time doth transfix the flourish set on youth</span><span class="l">And delves the parallels in beauty's brow&hellip;</span><cite>&mdash; Shakespeare, Sonnet 60</cite></blockquote>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> Time enters at line 3 (<em>by time decease</em>) as an agent, not yet fully costumed &mdash; the scythe comes later in the sequence. The couplet's <em>grave</em> that eats stands on the edge of personification: a hole in the ground given an appetite.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="metaphor">
+<h3>metaphor <span class="etym">Greek metaphora, &ldquo;a carrying across&rdquo;</span></h3>
+<p>The direct identification of one thing with another &mdash; not <em>like</em> (that is simile) but <em>is</em>: <em>Juliet is the sun</em>; <em>All the world's a stage</em>. A metaphor carries the properties of one domain across into another, and the analytical vocabulary distinguishes the <em>tenor</em> (the underlying subject) from the <em>vehicle</em> (the image that carries it): in <em>beauty's rose</em>, beauty is the tenor and the rose the vehicle. Extended through a passage or a whole poem, a metaphor becomes a governing conceit; a poem may also run several metaphorical systems at once and let them argue &mdash; Sonnet 1 works its subject simultaneously as flower, candle, harvest, estate, and meal, each system contributing its own logic to the case.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="emblem">
+<h3>emblem</h3>
+<p>A conventional image with a fixed, publicly legible meaning &mdash; the rose for beauty and its brevity, the phoenix for renewal, the skull for mortality. The Renaissance had a whole literature of them: emblem books (Alciato's <em>Emblemata</em>, 1531, was a European bestseller) paired a symbolic picture with a motto and an explanatory verse, and readers trained on them brought that iconographic fluency to poetry. Calling an image an emblem, rather than a metaphor, means the poet is drawing on this shared public code rather than inventing a comparison &mdash; when Sonnet 1 says <em>beauty's rose</em>, no reader in 1609 needed the connection explained; the poem's originality lies in what it then does with the inherited sign.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="allusion">
+<h3>allusion <span class="etym">Latin alludere, &ldquo;to play with&rdquo;</span></h3>
+<p>An indirect reference to another text, story, or figure, relying on the reader to recognize it and import its meaning. Allusion is quotation without quotation marks &mdash; and often without any words from the source at all: a situation or image can allude. Its economy is enormous (one gesture summons a whole narrative) and its tact matters: an unnamed allusion cannot be disputed, only recognized. Renaissance poets allude constantly to Ovid, Virgil, and Scripture, counting on grammar-school classics as shared equipment.</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> A young man <em>contracted to his own bright eyes</em>, self-consumed, wasting in self-regard &mdash; Narcissus, from Ovid's <em>Metamorphoses</em>, arrives in every trained reader's mind without being named. Unnamed, the myth works as atmosphere and verdict at once.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="apposition">
+<h3>apposition</h3>
+<p>The placement of two noun phrases side by side so that one renames, specifies, or stands as equivalent to the other: <em>my brother, the doctor</em>; <em>Time, the devourer</em>. Grammatically modest, apposition is rhetorically potent because mere adjacency asserts equivalence without arguing for it &mdash; whatever is set beside a thing is silently claimed as its equal or its definition. Poets exploit this: a list joined by a bare <em>and</em> makes its members peers, whether or not they deserve each other's company.</p>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> <em>By the grave and thee</em> sets a man and a hole in the ground side by side as joint consumers of the world's due &mdash; the quietest violence in the poem, committed entirely by word order.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="register">
+<h3>register</h3>
+<p>The level and social flavor of language in use &mdash; legal, liturgical, courtly, plain, technical, intimate. Words carry their home contexts with them, so a register shift imports a whole world: <em>decease</em> (the parish register and the will) makes death an estate matter where <em>die</em> would make it a grief. English is unusually rich in register contrast because of its layered history &mdash; a plain Germanic word usually sits beside a formal Latinate synonym (<em>ask/inquire</em>, <em>eat/consume</em>) &mdash; and Shakespeare plays the layers like an organ. Macbeth's most famous register effect states the same horror twice, once in each vocabulary:</p>
+<blockquote class="verse"><span class="l">&hellip;this my hand will rather</span><span class="l">The multitudinous seas incarnadine,</span><span class="l">Making the green one red.</span><cite>&mdash; Shakespeare, Macbeth</cite></blockquote>
+<p class="s1note"><strong>In Sonnet 1&ensp;</strong> The poem modulates through botanical, legal, economic, and appetitive registers &mdash; and ends by stripping to plain monosyllables (<em>To eat the world's due, by the grave and thee</em>), the bareness itself a register choice.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="diction">
+<h3>diction <span class="etym">Latin dictio, &ldquo;a saying&rdquo;</span></h3>
+<p>A writer's choice of words, considered as a system: which words, from which registers, of which origins, lengths, and textures. Diction analysis asks why <em>this</em> word among its near-synonyms &mdash; why <em>decease</em> and not <em>die</em>, why <em>eat</em> and not <em>devour</em> &mdash; on the working assumption that in a fourteen-line poem no choice is idle. Useful axes: Latinate vs. Anglo-Saxon; polysyllabic vs. monosyllabic; concrete vs. abstract; current vs. archaic; and the period-sense problem, since a word's meaning must be read in the poet's English, not ours (<em>gaudy</em> was radiant before it was tasteless; <em>fair</em> meant more than beautiful). For reading older poetry, historical diction &mdash; what the word meant <em>then</em> &mdash; is the first discipline of close reading.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<h2><span class="ordinal">V</span>Grammar in the Service of Analysis</h2>
+<hr class="rule">
+
+<article class="entry" id="vocative">
+<h3>vocative <span class="etym">Latin vocare, &ldquo;to call&rdquo;</span></h3>
+<p>The case or construction of direct address &mdash; naming or calling the person spoken to: <em>O Romeo, Romeo</em>; <em>Et tu, Brute?</em>; <em>tender churl</em>. A vocative sets the whole social frame of an utterance (who may address whom, and how), and in Elizabethan English the choice between <em>thou</em> (intimate, or addressed to inferiors and children) and <em>you</em> (formal, respectful) made every address a social act. Sonnet 1's suspended vocative &mdash; <em>Thou that art now&hellip;</em> hanging two lines without a verb &mdash; shows the construction used structurally: address as delay.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="imperative">
+<h3>imperative</h3>
+<p>The command form of the verb: <em>Pity the world. Batter my heart. Blow, winds, and crack your cheeks!</em> Imperatives change what an utterance <em>is</em> &mdash; from statement to demand &mdash; and a poem's first imperative after lines of description marks a shift of speech act the reader feels as a change of pressure. Grammatically the subject (<em>you</em>) is suppressed, which is why imperatives so often begin on a stressed syllable and take a trochaic opening in iambic verse: the verb itself stands at the door.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="copula">
+<h3>copula <span class="etym">Latin, &ldquo;link&rdquo;</span></h3>
+<p>The linking verb &mdash; in English, forms of <em>to be</em> &mdash; that joins a subject to what is predicated of it: <em>thou art thy foe</em>. Because the copula is pure connection with no action of its own, omitting it is a marked, forceful move: <em>Thy self thy foe</em> slams subject and predicate together with nothing between, the grammar of accusation stripped to nouns. (Classical rhetoric knew such verb-omission under the broader figure of ellipsis.)</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="genitive">
+<h3>genitive</h3>
+<p>The possessive case: <em>beauty's rose</em>, <em>the world's due</em>, <em>light's flame</em>. In analysis the genitive repays attention because possession is a claim: <em>the world's fresh ornament</em> quietly asserts that the world <em>has</em> him, an assertion the poem later cashes as a debt. Genitives can also be ambiguous between kinds of relation &mdash; <em>beauty's rose</em> may be the rose that beauty owns, the rose that beauty is, or beauty's finest instance &mdash; and such ambiguity is often a poem's working space.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="gerund">
+<h3>gerund</h3>
+<p>A verb's -ing form functioning as a noun: <em>niggarding</em>, <em>the naming of cats</em>. The gerund lets an action be handled as a thing &mdash; counted, possessed, condemned. Rare or coined gerunds draw attention to themselves; <em>niggarding</em> (hoard-ing as a nameable practice) may be Shakespeare's own formation, and its awkward weight at the end of Sonnet 1's twelfth line is part of the line's unsettled close.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="modal">
+<h3>modal verb</h3>
+<p>The auxiliary verbs that mark possibility, necessity, permission, or obligation: <em>may, might, must, should, would, shall, can</em>. Modals are where a sentence's confidence lives, and tracking them through a poem reveals the argument's actual epistemic state: Sonnet 1 promises that beauty's rose <em>might</em> never die and that the heir <em>might</em> bear his memory &mdash; twice contingent, never guaranteed &mdash; while <em>should</em> in line 3 states death as obligation. The gap between what a poem asserts and what its modals concede is often where its honesty resides.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="participle">
+<h3>participle</h3>
+<p>A verb form functioning adjectivally or building compound constructions: present in <em>-ing</em> (<em>making</em>), past typically in <em>-ed/-en</em> (<em>contracted</em>). Participial phrases attach an ongoing action to a subject without a new finite verb &mdash; <em>Making a famine where abundance lies</em> hangs off <em>Feed'st</em>, so the famine is grammatically the direct product of the feeding. Because participles subordinate, they also rank: the finite verb is the main event, the participle its consequence or manner.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="antecedent">
+<h3>antecedent <span class="etym">Latin, &ldquo;going before&rdquo;</span></h3>
+<p>The word or phrase a pronoun refers back to. Clear antecedents are invisible; ambiguous ones are interpretive events &mdash; when <em>his</em> can point to two candidates, the sentence means both until forced to choose, and poets exploit the doubling. In Sonnet 1, <em>His tender heir</em> may take <em>the riper</em> (the man) or the <em>rose</em> as antecedent &mdash; early modern English used <em>his</em> as the neuter possessive, <em>its</em> being newfangled &mdash; and the shared pronoun quietly fuses man and flower, which is the quatrain's whole design.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="demonstrative">
+<h3>demonstrative</h3>
+<p>The pointing words: <em>this, that, these, those</em>. Deictic by nature &mdash; they gesture at something in the shared field &mdash; demonstratives in poems can point outside the text or, more powerfully, back into it: <em>this glutton</em> gathers twelve lines of description into a single indicated figure (&ldquo;the one I have just shown you&rdquo;). Shakespeare ends sonnets on the gesture repeatedly &mdash; <em>this</em> in the couplets of Sonnets 18 and 55 points at the very poem the reader holds: <em>So long lives this, and this gives life to thee.</em></p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<h2><span class="ordinal">VI</span>Text &amp; Context</h2>
+<hr class="rule">
+
+<article class="entry" id="quarto">
+<h3>Quarto (1609)</h3>
+<p>A book format &mdash; each printed sheet folded twice to make four leaves &mdash; and, by extension, the editions printed that way. Shakespeare's <em>Sonnets</em> were published once in his lifetime, as a quarto printed in 1609 for the publisher Thomas Thorpe (hence &ldquo;the 1609 Quarto,&rdquo; or Q); whether Shakespeare authorized it is a genuinely open question. Because Q is the only early text, its peculiarities are the raw evidence every editor works from: its punctuation (the colons closing the quatrains), its occasional italics and capitals (the famous italic <em>Rose</em> in Sonnet 1), its indented couplets &mdash; the source of the modern convention &mdash; and its evident errors. About half of Shakespeare's plays likewise appeared in quartos of varying reliability before the posthumous First Folio (1623) collected them; comparing quarto and Folio texts is the daily business of Shakespearean editing. For a close reader the practical rule: modernized texts are interpretations, and when a detail matters, check what Q actually prints.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="substance-accident">
+<h3>substance &amp; accident <span class="etym">scholastic philosophy, from Aristotle</span></h3>
+<p>The medieval-scholastic distinction between what a thing essentially <em>is</em> (its substance) and its incidental, changeable properties (its accidents &mdash; color, size, ornament). The doctrine's most famous application was transubstantiation, where the substance of bread changes while its accidents persist &mdash; which kept the vocabulary alive in every educated Renaissance mind. Poets borrow the distinction constantly: to call something an <em>ornament</em> is to file it under accident, detachable and inessential; <em>substance</em> also meant one's material wealth, letting the philosophical and economic senses reinforce each other. In Sonnet 1, <em>self-substantial fuel</em> means the young man burns his essential matter, not his surplus &mdash; and being praised as the world's <em>ornament</em> eight lines later quietly demotes him from substance to accident.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+<article class="entry" id="platonic-form">
+<h3>Platonic form</h3>
+<p>In Plato's philosophy, the eternal, perfect pattern of which every particular thing is a transient instance: individual roses bloom and rot, but the Form of the rose &mdash; the Beautiful itself &mdash; does not change. Renaissance Neoplatonism made this the standard metaphysics of love poetry: earthly beauty is a rung on a ladder toward Beauty absolute. The idea gives procreation arguments their logic &mdash; what survives reproduction is not the individual but the pattern the individual carries &mdash; and it explains how Sonnet 1 can promise that <em>beauty's rose</em> might <em>never die</em> without absurdity: the claim is about the form persisting through its instances, not about any single man or flower escaping time. The sequence later abandons this biological transmission of the pattern for a better copying medium: the poem itself.</p>
+<a class="up" href="#index">&uarr; index</a>
+</article>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var input = document.getElementById('filter');
+  var groups = document.querySelectorAll('.idx-group');
+  var nomatch = document.getElementById('nomatch');
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase();
+    var any = false;
+    groups.forEach(function(g){
+      var shown = 0;
+      g.querySelectorAll('li').forEach(function(li){
+        var hit = li.textContent.toLowerCase().indexOf(q) !== -1;
+        li.classList.toggle('hide', !hit);
+        if (hit) shown++;
+      });
+      g.style.display = shown ? '' : 'none';
+      if (shown) any = true;
+    });
+    nomatch.style.display = any ? 'none' : 'block';
+  });
+})();
+</script>
+</body>
+</html>
