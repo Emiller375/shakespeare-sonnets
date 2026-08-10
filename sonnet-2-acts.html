@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lorem Ipsum Dolor Sit Amet · Sonnet 2</title>
+<!-- PLACEHOLDER PAGE — Lorem Ipsum body copy. Structural dummy for deploy testing. -->
+<style>
+  :root {
+    --ink: #1a1712;
+    --paper: #faf7f0;
+    --panel: #eef0e9;
+    --pmuted: #a3a49b;
+    --muted: #7a7264;
+    --accent: #a31621;
+    --rule: #ddd6c8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.65;
+  }
+
+  header {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 72px 24px 48px;
+    text-align: center;
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(34px, 5.5vw, 54px);
+    line-height: 1.12;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .dek {
+    font-size: 19px;
+    font-style: italic;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 24px;
+  }
+  .byline {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .rule { width: 64px; border: none; border-top: 2px solid var(--accent); margin: 28px auto 0; }
+
+  /* ---------- pinned poem panel ---------- */
+  .poem-wrap { position: sticky; top: 0; z-index: 20; }
+  .poem {
+    background: var(--panel);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 10px 30px rgba(26, 23, 18, 0.06);
+    padding: 2.2vh 24px 2.4vh;
+  }
+  .poem-inner { width: fit-content; margin: 0 auto; }
+  .poem-head { margin-bottom: 1.2vh; }
+  .poem-title { display: inline; font-size: 13.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .poem-attr { display: inline; margin-left: 10px; font-size: 12.5px; font-style: italic; color: var(--muted); }
+  .pl {
+    display: block;
+    font-size: clamp(12.5px, 2.05vh, 17px);
+    line-height: 1.62;
+    color: var(--pmuted);
+    white-space: nowrap;
+    transition: color 0.45s ease;
+  }
+  .pl .n { display: none; }
+  .pl.indent { padding-left: 1.5em; }
+  .w { font-style: normal; transition: color 0.45s ease; }
+
+  .poem.st-rest .pl { color: var(--pmuted); }
+  .poem.st-all .pl { color: var(--ink); }
+  .poem.st-focus .pl.on { color: var(--ink); font-weight: 700; }
+  .poem.st-focus .pl.on .w.hot { color: var(--accent); }
+
+  /* ---------- one paragraph at a time ---------- */
+  .steps { max-width: 620px; margin: 0 auto; padding: 4vh 24px 40vh; }
+  .step {
+    min-height: 58vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.18;
+    transition: opacity 0.45s ease;
+  }
+  .step.active { opacity: 1; }
+  .step p { font-size: 18.5px; line-height: 1.72; }
+  .q { font-style: italic; }
+  .lede::first-letter {
+    font-size: 3.2em;
+    float: left;
+    line-height: 0.85;
+    padding-right: 10px;
+    padding-top: 4px;
+    color: var(--accent);
+  }
+  .reread { text-align: center; font-style: italic; color: var(--muted); }
+
+  .dgbox {
+    border-left: 3px solid var(--accent);
+    background: rgba(163, 22, 33, 0.035);
+    padding: 24px 26px;
+  }
+  .dgbox .dk {
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .dgbox p { font-size: 16.5px; }
+
+  footer {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .pl { white-space: normal; font-size: 12.5px; line-height: 1.5; }
+    .poem { max-height: 52vh; overflow-y: auto; }
+    .step { min-height: 52vh; }
+    .step p { font-size: 17px; }
+  }
+
+  .intro, .free {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 24px 24px 40px;
+  }
+  .intro p, .free p {
+    font-size: 18.5px;
+    line-height: 1.72;
+    margin-bottom: 26px;
+  }
+  .free { padding: 72px 24px; }
+  .free .dgbox { padding: 28px 30px 6px; }
+  .free .dgbox p { margin-bottom: 22px; }
+  .freelede { font-style: italic; color: var(--muted); text-align: center; }
+  .free.end { padding-top: 26vh; padding-bottom: 48px; }
+  .act { position: relative; }
+  .steps { padding: 4vh 24px 18vh; }
+
+  .step.exit { min-height: 34vh; }
+  .end-poem { width: fit-content; margin: 0 auto; padding: 8px 24px 110px; text-align: left; }
+  .ep-head { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
+  .ep-attr { font-size: 13px; font-style: italic; color: var(--muted); text-align: center; margin: 2px 0 26px; }
+  .end-poem .l { display: block; font-size: 18px; line-height: 1.95; color: var(--ink); }
+  .end-poem .l.ind { padding-left: 1.5em; }
+  @media (max-width: 700px) { .end-poem .l { font-size: 15.5px; white-space: normal; } }
+
+  /* placeholder banner — delete when this page carries real copy */
+  .placeholder-flag {
+    background: var(--accent);
+    color: #faf7f0;
+    text-align: center;
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 7px 24px;
+    font-family: Georgia, serif;
+  }
+</style>
+</head>
+<body>
+
+<div class="placeholder-flag">Placeholder build · Lorem Ipsum copy · not for publication</div>
+
+<header>
+  <div class="kicker">Shakespeare Sonnets on the Web · Close Read</div>
+  <h1>Lorem Ipsum Dolor Sit&nbsp;Amet</h1>
+  <p class="dek">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. A close reading of Sonnet 2.</p>
+  <div class="byline">By Eric Miller</div>
+  <hr class="rule">
+</header>
+
+<div class="intro">
+    <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    <p class="">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+    <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit. It will stay above you as you read, and light up as the essay moves through it. Take it slowly.</p>
+</div>
+
+
+<div class="act" id="act-1">
+  <div class="poem-wrap">
+    <div class="poem st-rest" data-panel="p1">
+      <div class="poem-inner">
+      <div class="poem-head">
+        <span class="poem-title">Sonnet 2</span>
+        <span class="poem-attr">by William Shakespeare · 1609 Quarto, modernized</span>
+      </div>
+      <span class="pl" data-l="1"><span class="n">1</span>When <em class="w" data-w="forty">forty</em> winters shall <em class="w" data-w="besiege">besiege</em> thy brow,</span>
+      <span class="pl" data-l="2"><span class="n">2</span>And dig deep <em class="w" data-w="trenches">trenches</em> in thy beauty’s <em class="w" data-w="field">field</em>,</span>
+      <span class="pl" data-l="3"><span class="n">3</span>Thy youth’s proud <em class="w" data-w="livery">livery</em>, so <em class="w" data-w="gazed">gazed on</em> now,</span>
+      <span class="pl" data-l="4"><span class="n">4</span>Will be a <em class="w" data-w="tattered">tattered</em> <em class="w" data-w="weed">weed</em>, of small worth held:</span>
+      <span class="pl" data-l="5"><span class="n">5</span>Then being <em class="w" data-w="asked">asked</em> where all thy beauty <em class="w" data-w="lies">lies</em>,</span>
+      <span class="pl" data-l="6"><span class="n">6</span>Where all the <em class="w" data-w="treasure">treasure</em> of thy <em class="w" data-w="lusty">lusty</em> days,</span>
+      <span class="pl" data-l="7"><span class="n">7</span>To say within thine own <em class="w" data-w="sunken">deep-sunken</em> eyes</span>
+      <span class="pl" data-l="8"><span class="n">8</span>Were an all-eating <em class="w" data-w="shame">shame</em> and <em class="w" data-w="thriftless">thriftless</em> praise.</span>
+      <span class="pl" data-l="9"><span class="n">9</span>How much more <em class="w" data-w="praise">praise</em> deserved thy beauty’s <em class="w" data-w="use">use</em>,</span>
+      <span class="pl" data-l="10"><span class="n">10</span>If thou couldst answer ‘This fair <em class="w" data-w="child">child</em> of mine</span>
+      <span class="pl" data-l="11"><span class="n">11</span>Shall <em class="w" data-w="sum">sum</em> my <em class="w" data-w="count">count</em> and make my old excuse,’</span>
+      <span class="pl" data-l="12"><span class="n">12</span>Proving his beauty by <em class="w" data-w="succession">succession</em> thine.</span>
+      <span class="pl indent" data-l="13"><span class="n">13</span>This were to be <em class="w" data-w="newmade">new made</em> when thou art <em class="w" data-w="old">old</em>,</span>
+      <span class="pl indent" data-l="14"><span class="n">14</span>And see thy <em class="w" data-w="blood">blood</em> warm when thou feel’st it <em class="w" data-w="cold">cold</em>.</span>
+      </div>
+    </div>
+  </div>
+  <div class="steps">
+    <section class="step" data-effect="ink" data-lines="1" data-words="forty,besiege">
+      <p class="">Lorem ipsum dolor sit amet, consectetur adipiscing elit. <span class="q">Sed do eiusmod tempor</span> incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="1,2" data-words="besiege,trenches">
+      <p class="">Cupidatat non proident, sunt in <span class="q">culpa qui officia</span> deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium. Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo, nemo enim ipsam voluptatem.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="2,3" data-words="field,livery">
+      <p class="">Quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. <span class="q">Neque porro quisquam est</span>, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="3,4" data-words="gazed,tattered,weed">
+      <p class="">Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. <span class="q">Quis autem vel eum</span> iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.</p>
+    </section>
+    <section class="step" data-effect="lift" data-lines="5" data-words="asked">
+      <p class="short">At vero eos et accusamus et iusto odio dignissimos ducimus. <span class="q">Qui blanditiis praesentium</span> voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="5,6" data-words="lies,treasure">
+      <p class="">Similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. <span class="q">Nam libero tempore</span>, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus.</p>
+    </section>
+    <section class="step" data-effect="burn" data-lines="6">
+      <p class="">Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae. <span class="q">Itaque earum rerum hic tenetur a sapiente delectus.</span> Ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat, quod maxime placeat facere possimus.</p>
+    </section>
+    <section class="step" data-effect="burn" data-lines="7" data-words="sunken">
+      <p class="">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Et dolore magna aliqua, ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Nisi ut aliquip ex ea commodo consequat duis aute irure dolor.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="8" data-words="shame,thriftless">
+      <p class="">In reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur: <span class="q">excepteur sint occaecat cupidatat non proident.</span> Sunt in culpa qui officia deserunt mollit anim id est laborum, sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam.</p>
+    </section>
+    <section class="step" data-effect="lift" data-lines="8" data-words="shame">
+      <p class="">Eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. <span class="q">Nemo enim ipsam voluptatem.</span> Quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt, neque porro quisquam est qui dolorem ipsum quia dolor sit amet.</p>
+    </section>
+    <section class="step" data-effect="all">
+      <p class="reread">Now go back to the top of the poem and read it again, with the placeholder in mind. Then look at what the third quatrain does.</p>
+    </section>
+    <section class="step" data-effect="focus" data-lines="9,10">
+      <p class="">Consectetur adipisci velit, sed quia non numquam eius modi tempora incidunt. <span class="q">Ut labore et dolore magnam aliquam quaerat voluptatem, / ut enim ad minima veniam quis nostrum.</span> Exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur, quis autem vel eum iure reprehenderit.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="9" data-words="use">
+      <p class="short">Qui in ea voluptate velit esse quam nihil molestiae consequatur: <span class="q">vel illum qui dolorem</span>. Eum fugiat quo voluptas nulla pariatur, at vero eos et accusamus.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="10,11" data-words="child,sum,count">
+      <p class="">Et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti. Quos dolores et quas <span class="q">molestias excepturi</span> sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio, nam libero tempore cum soluta nobis est eligendi optio cumque nihil impedit. Quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est.</p>
+    </section>
+    <section class="step" data-effect="lift" data-lines="12" data-words="succession">
+      <p class="">Omnis dolor repellendus, temporibus autem quibusdam et aut officiis debitis. <span class="q">Aut rerum necessitatibus saepe eveniet.</span> Ut et voluptates repudiandae sint et molestiae non recusandae, itaque earum rerum hic tenetur a sapiente delectus ut aut reiciendis voluptatibus maiores alias consequatur.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="12" data-words="succession">
+      <p class=""><span class="q">Aut perferendis doloribus asperiores repellat.</span> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    </section>
+  </div>
+</div>
+
+<div class="free">
+  <p class="freelede">The page can wait here for a moment, because <span class="q">lorem ipsum</span> deserves the full story.</p>
+    <div class="dgbox">
+      <div class="dk">A short course in placeholder text</div>
+      <p><span class="q">Lorem ipsum</span>, in this page’s world, is not a loose phrase. It is a term of art. Typesetters routinely split the ownership of a page across time: one person holds the layout now, another is entitled to the copy later. The classic case is the greeked galley. A designer holds the page for a working session, sets it, takes the approval, and passes it at deadline to the writer. He possesses it without owning it outright.</p>
+      <p>The doctrine of placeholder governed the person in the middle. Placeholder was any text that permanently stood in for what the future holder would receive, and the trade counted two kinds. Voluntary placeholder is active substitution: setting the Latin and shipping it. Permissive placeholder is substitution by neglect: leaving the galley unread, letting the deadline fall in. Doing nothing was actionable.</p>
+      <p>The person the doctrine protected was called the reader, the one who takes what remains. The remarkable feature of his position is that his rights exist now, while he waits. He cannot set foot on the page, but he can complain to the person laying it out, today, for spoiling what he will someday receive.</p>
+      <p>Now lay the placeholder over the practice. Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    </div>
+</div>
+
+<div class="act" id="act-2">
+  <div class="poem-wrap">
+    <div class="poem st-rest" data-panel="p2">
+      <div class="poem-inner">
+      <div class="poem-head">
+        <span class="poem-title">Sonnet 2</span>
+        <span class="poem-attr">by William Shakespeare · 1609 Quarto, modernized</span>
+      </div>
+      <span class="pl" data-l="1"><span class="n">1</span>When <em class="w" data-w="forty">forty</em> winters shall <em class="w" data-w="besiege">besiege</em> thy brow,</span>
+      <span class="pl" data-l="2"><span class="n">2</span>And dig deep <em class="w" data-w="trenches">trenches</em> in thy beauty’s <em class="w" data-w="field">field</em>,</span>
+      <span class="pl" data-l="3"><span class="n">3</span>Thy youth’s proud <em class="w" data-w="livery">livery</em>, so <em class="w" data-w="gazed">gazed on</em> now,</span>
+      <span class="pl" data-l="4"><span class="n">4</span>Will be a <em class="w" data-w="tattered">tattered</em> <em class="w" data-w="weed">weed</em>, of small worth held:</span>
+      <span class="pl" data-l="5"><span class="n">5</span>Then being <em class="w" data-w="asked">asked</em> where all thy beauty <em class="w" data-w="lies">lies</em>,</span>
+      <span class="pl" data-l="6"><span class="n">6</span>Where all the <em class="w" data-w="treasure">treasure</em> of thy <em class="w" data-w="lusty">lusty</em> days,</span>
+      <span class="pl" data-l="7"><span class="n">7</span>To say within thine own <em class="w" data-w="sunken">deep-sunken</em> eyes</span>
+      <span class="pl" data-l="8"><span class="n">8</span>Were an all-eating <em class="w" data-w="shame">shame</em> and <em class="w" data-w="thriftless">thriftless</em> praise.</span>
+      <span class="pl" data-l="9"><span class="n">9</span>How much more <em class="w" data-w="praise">praise</em> deserved thy beauty’s <em class="w" data-w="use">use</em>,</span>
+      <span class="pl" data-l="10"><span class="n">10</span>If thou couldst answer ‘This fair <em class="w" data-w="child">child</em> of mine</span>
+      <span class="pl" data-l="11"><span class="n">11</span>Shall <em class="w" data-w="sum">sum</em> my <em class="w" data-w="count">count</em> and make my old excuse,’</span>
+      <span class="pl" data-l="12"><span class="n">12</span>Proving his beauty by <em class="w" data-w="succession">succession</em> thine.</span>
+      <span class="pl indent" data-l="13"><span class="n">13</span>This were to be <em class="w" data-w="newmade">new made</em> when thou art <em class="w" data-w="old">old</em>,</span>
+      <span class="pl indent" data-l="14"><span class="n">14</span>And see thy <em class="w" data-w="blood">blood</em> warm when thou feel’st it <em class="w" data-w="cold">cold</em>.</span>
+      </div>
+    </div>
+  </div>
+  <div class="steps">
+    <section class="step" data-effect="lift" data-lines="13" data-words="newmade">
+      <p class="">Sed ut perspiciatis unde omnis iste natus error. <span class="q">Sit voluptatem accusantium</span>: doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="13,14" data-words="old,blood">
+      <p class="">Neque porro quisquam est qui dolorem ipsum quia dolor sit amet. Consectetur adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore. <span class="q">Et dolore magnam</span> aliquam quaerat voluptatem, ut enim ad minima veniam quis nostrum exercitationem ullam corporis suscipit laboriosam.</p>
+    </section>
+    <section class="step" data-effect="focus" data-lines="14" data-words="blood,cold">
+      <p class="">Nisi ut aliquid ex ea commodi consequatur, quis autem vel eum iure reprehenderit. <span class="q">Qui in ea voluptate velit esse quam nihil molestiae consequatur.</span> Vel illum qui dolorem eum fugiat quo voluptas nulla pariatur, at vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores. Et quas <span class="q">molestias</span> excepturi sint occaecati cupiditate non provident, similique sunt in culpa.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="4,8" data-words="weed,thriftless">
+      <p class="">Qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. <span class="q">Nam libero tempore</span> cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus.</p>
+    </section>
+    <section class="step" data-effect="ink" data-lines="2,4" data-words="field,tattered">
+      <p class="">Saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat. <span class="q">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span> Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </section>
+
+    <section class="step exit" data-effect="focus" data-lines="13,14" data-words="blood,cold">
+      <div></div>
+    </section>
+  </div>
+</div>
+
+<div class="free end">
+    <p class="">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Read the last line once more, then look around.</p>
+</div>
+
+<div class="end-poem">
+  <div class="ep-head">Sonnet 2</div>
+  <div class="ep-attr">William Shakespeare, 1609</div>
+  <div class="ep-body">
+    <span class="l">When forty winters shall besiege thy brow,</span>
+    <span class="l">And dig deep trenches in thy beauty’s field,</span>
+    <span class="l">Thy youth’s proud livery, so gazed on now,</span>
+    <span class="l">Will be a tattered weed, of small worth held:</span>
+    <span class="l">Then being asked where all thy beauty lies,</span>
+    <span class="l">Where all the treasure of thy lusty days,</span>
+    <span class="l">To say within thine own deep-sunken eyes</span>
+    <span class="l">Were an all-eating shame and thriftless praise.</span>
+    <span class="l">How much more praise deserved thy beauty’s use,</span>
+    <span class="l">If thou couldst answer ‘This fair child of mine</span>
+    <span class="l">Shall sum my count and make my old excuse,’</span>
+    <span class="l">Proving his beauty by succession thine.</span>
+    <span class="l ind">This were to be new made when thou art old,</span>
+    <span class="l ind">And see thy blood warm when thou feel’st it cold.</span>
+  </div>
+</div>
+
+
+<footer>
+  Placeholder build (poem in acts) · Shakespeare Sonnets on the Web. Text modernized from the 1609 Quarto. Essay copy is Lorem Ipsum and carries no meaning — this page exists to test the deploy pipeline.
+</footer>
+
+<script>
+(function () {
+  var acts = Array.prototype.slice.call(document.querySelectorAll('.act'));
+  var panels = acts.map(function (a) { return a.querySelector('.poem'); });
+  var allLines = panels.map(function (p) { return Array.prototype.slice.call(p.querySelectorAll('.pl')); });
+  var allWords = panels.map(function (p) { return Array.prototype.slice.call(p.querySelectorAll('.w')); });
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.step[data-effect]'));
+  var blockAct = blocks.map(function (b) {
+    var a = b.closest('.act');
+    return acts.indexOf(a);
+  });
+  var current = null;
+
+  function apply(block, actIdx) {
+    if (block === current) return;
+    if (current) current.classList.remove('active');
+    current = block;
+    block.classList.add('active');
+    if (actIdx < 0) return;
+
+    var poem = panels[actIdx];
+    var lines = allLines[actIdx];
+    var words = allWords[actIdx];
+
+    var effect = block.getAttribute('data-effect') || 'rest';
+    if (effect !== 'rest' && effect !== 'all') effect = 'focus';
+    var targetLines = (block.getAttribute('data-lines') || '')
+      .split(',').filter(Boolean).map(function (s) { return s.trim(); });
+    var targetWords = (block.getAttribute('data-words') || '')
+      .split(',').filter(Boolean).map(function (s) { return s.trim(); });
+    if (effect === 'focus' && !targetLines.length) effect = 'rest';
+
+    poem.className = 'poem st-' + effect;
+    lines.forEach(function (l) {
+      l.classList.toggle('on', targetLines.indexOf(l.getAttribute('data-l')) !== -1);
+    });
+    words.forEach(function (w) {
+      w.classList.toggle('hot', targetWords.indexOf(w.getAttribute('data-w')) !== -1);
+    });
+
+    if (window.matchMedia('(max-width: 700px)').matches && targetLines.length) {
+      var first = lines.filter(function (l) { return l.classList.contains('on'); })[0];
+      if (first && first.scrollIntoView) {
+        first.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+  }
+
+  function update() {
+    var mark = window.innerHeight * 0.62;
+    var best = null, bestDist = Infinity, bestIdx = -1;
+    blocks.forEach(function (b, i) {
+      var r = b.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+      var center = (r.top + r.bottom) / 2;
+      var dist = Math.abs(center - mark);
+      if (r.top <= mark && r.bottom >= mark) dist = 0;
+      if (dist < bestDist) { bestDist = dist; best = b; bestIdx = blockAct[i]; }
+    });
+    if (best) apply(best, bestIdx);
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(function () { update(); ticking = false; });
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+</script>
+
+</body>
+</html>
