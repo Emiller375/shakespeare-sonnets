@@ -13,8 +13,12 @@ folder to the live web site, double-click:
 
     tools\SyncSite.bat
 
-It adds new files, updates changed ones, and removes anything deleted from the
-folder, then tells you in plain language what it published. The live site
+It saves what changed in the folder (new, updated and deleted files), first
+downloads any edits made elsewhere -- such as changes Claude Code made from the
+cloud -- so the folder stays the complete master copy, then publishes and tells
+you in plain language what it downloaded and what it published. If your edits
+and outside edits touch the same lines, it stops without publishing and nothing
+is lost. The live site
 refreshes within a minute or two. You never need to run any commands yourself.
 
 ## What's in here
